@@ -126,6 +126,19 @@ async function runTick() {
   try { await tick((l) => console.log(new Date().toISOString(), l)); } catch (e) { console.error("tick failed", e.message); } finally { ticking = false; }
 }
 
+// "Before you order" (#58): each live check buys ~5 Telegraph answers (~$0.05), so it is capped:
+// 3 per visitor and 12 in total per hour. Past that, the page shows the saved live runs instead.
+import { beforeYouOrder } from "./landed.mjs";
+const byoHits = new Map(); let byoHour = [];
+function byoAllowed(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",")[0].trim(), now = Date.now();
+  byoHour = byoHour.filter((t) => now - t < 3600e3);
+  const mine = (byoHits.get(ip) || []).filter((t) => now - t < 3600e3);
+  if (mine.length >= 3 || byoHour.length >= 12) return false;
+  mine.push(now); byoHits.set(ip, mine); byoHour.push(now); return true;
+}
+const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null; };
+
 http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
   try {
@@ -139,6 +152,18 @@ http.createServer(async (req, res) => {
       let raw = ""; for await (const c of req) { raw += c; if (raw.length > 2000) break; }
       let body = {}; try { body = JSON.parse(raw || "{}"); } catch {}
       try { const [c, b] = await openUserDeal(body); return send(res, c, b); } catch (e) { return send(res, 500, { error: "Could not open the escrow: " + e.message }); }
+    }
+    if (u.pathname === "/api/before-you-order/examples") { try { return send(res, 200, fs.readFileSync(path.join(path.dirname(WEB), "docs", "before-you-order.json"))); } catch { return send(res, 404, { error: "no saved runs" }); } }
+    if (u.pathname === "/api/before-you-order" && req.method === "POST") {
+      let raw = ""; for await (const c of req) { raw += c; if (raw.length > 3000) break; }
+      let b = {}; try { b = JSON.parse(raw || "{}"); } catch {}
+      if (!byoAllowed(req)) return send(res, 429, { error: "Live checks are capped (each one buys real Telegraph answers). Showing the saved live runs below instead." });
+      const input = { quantity: num(b.quantity, 1, 1e7), unitPrice: num(b.unitPrice, 0.0001, 1e7), quoteCurrency: String(b.quoteCurrency || "USD").slice(0, 3).toUpperCase(),
+        buyerCurrency: String(b.buyerCurrency || "USD").slice(0, 3).toUpperCase(), freight: num(b.freight, 0, 1e8) || 0, assumedRate: num(b.assumedRate, 0, 1e6),
+        salePrice: num(b.salePrice, 0, 1e8), targetMargin: num(b.targetMargin, 0, 1), hs: String(b.hs || "").slice(0, 14), originCountry: String(b.originCountry || "").slice(0, 40),
+        supplier: String(b.supplier || "").slice(0, 80) || null, supplierCountry: String(b.supplierCountry || b.originCountry || "").slice(0, 40), destination: String(b.destination || "").slice(0, 40) };
+      if (!input.quantity || !input.unitPrice || !input.destination) return send(res, 400, { error: "Quantity, unit price and destination port are required." });
+      try { return send(res, 200, await beforeYouOrder(input)); } catch (e) { return send(res, 400, { error: e.message }); }
     }
     if (u.pathname === "/api/chain-deal") return send(res, 200, await readDeal(u.searchParams.get("address")));
     if (u.pathname === "/api/demo" && req.method === "POST") {

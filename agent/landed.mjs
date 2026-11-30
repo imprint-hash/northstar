@@ -1,0 +1,155 @@
+// "Before you order": the landed cost and market-access check for an international purchase.
+// Every live fact is bought through Telegraph with a receipt (FX from two independent miners, port
+// congestion at the destination from Quay, supplier registry + sanctions), cross-checked against an
+// independent source (open.er-api.com for FX, the official US tariff schedule for duty, the US Treasury
+// OFAC list for sanctions). The arithmetic is plain code: no model invents a number.
+import { ask, QUAY } from "./telegraph.mjs";
+import { checkSupplier } from "./checks.mjs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const PORTS = (() => { const p = require("./ports.cjs"); return Array.isArray(p) ? p : p.PORTS || Object.values(p).find(Array.isArray); })();
+
+// Two FX miners that each answered correctly in our probes, from different upstream sources.
+export const FX_MINERS = [{ id: "20260828", name: "PREFLIGHT" }, { id: "7321", name: "FinWire" }];
+export const FX_TOLERANCE = 0.03;   // an FX answer more than 3% off the independent rate is thrown out
+const DAY_RATE = 0.10 / 365;           // cost of capital tied up in stock while a ship waits, 10% a year
+const r2 = (n) => Math.round(n * 100) / 100;
+
+export function findPort(q) {
+  const n = String(q || "").toLowerCase().trim();
+  return PORTS.find((p) => p.code.toLowerCase() === n || p.names.some((x) => x.toLowerCase() === n)) || null;
+}
+
+// --- independent sources -------------------------------------------------------------------------
+export async function fxIndependent(from, to) {
+  const r = await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(from)}`, { signal: AbortSignal.timeout(20e3) });
+  const j = await r.json();
+  const rate = j?.rates?.[to];
+  return rate ? { source: "open.er-api.com", rate, asOf: j.time_last_update_utc } : null;
+}
+
+// Official US Harmonized Tariff Schedule (USITC). General (MFN) duty for the HS code; China-origin goods
+// may also carry Section 301 duty under chapter 99 (9903.88.xx), which is flagged as an open requirement.
+export async function usDuty(hs) {
+  const code = String(hs || "").replace(/[^\d.]/g, "");
+  if (!code) return null;
+  const r = await fetch(`https://hts.usitc.gov/reststop/search?keyword=${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(20e3) });
+  const rows = await r.json();
+  const digits = code.replace(/\./g, "");
+  const line = rows.filter((x) => x.general != null && String(x.htsno).replace(/\./g, "").startsWith(digits.slice(0, 6)))
+    .sort((a, b) => String(b.htsno).length - String(a.htsno).length)[0];
+  if (!line) return null;
+  return { source: "USITC Harmonized Tariff Schedule", hts: line.htsno, description: line.description, general: line.general, rate: parseRate(line.general) };
+}
+export function parseRate(s) {
+  if (!s) return null;
+  if (/^free$/i.test(String(s).trim())) return 0;
+  const m = String(s).match(/([\d.]+)\s*%/);
+  return m ? Number(m[1]) / 100 : null;   // specific duties (per kg, per unit) are left to a broker: null
+}
+
+// --- the calculation (pure, tested) --------------------------------------------------------------
+// input: { quantity, unitPrice, quoteCurrency, buyerCurrency, freight, assumedRate, salePrice, targetMargin,
+//          originCountry, destination: port }
+// intel: { fx: { rates: [{miner, rate}], independent }, port: { wait_hours, congestion_level, vessels_waiting },
+//          duty: { rate, hts, general } | null, supplier: { verdict } }
+export function landed(input, intel) {
+  const q = Number(input.quantity), unit = Number(input.unitPrice);
+  const rates = (intel.fx?.rates || []).filter((x) => x.rate > 0).map((x) => x.rate);
+  const fxRate = rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : intel.fx?.independent?.rate;
+  const spread = rates.length > 1 ? (Math.max(...rates) - Math.min(...rates)) / Math.min(...rates) : 0;
+  const goods = q * unit * fxRate;
+  const freight = Number(input.freight || 0);
+  const isUS = String(input.destination?.code || "").startsWith("US");
+  const dutyRate = isUS ? intel.duty?.rate ?? null : null;
+  const duty = dutyRate == null ? null : (goods + freight) * dutyRate;   // US duty is on customs value; freight shown as a cap
+  const waitDays = Math.max(0, Number(intel.port?.wait_hours || 0) / 24);
+  const delayCost = (goods + freight) * DAY_RATE * waitDays;
+  const total = goods + freight + (duty || 0) + delayCost;
+  const perUnit = total / q;
+
+  const flags = [], conditions = [];
+  const sv = intel.supplier?.verdict;
+  if (sv && sv.ok === false) flags.push({ level: "block", text: `Supplier check failed: ${(sv.flags || []).map((f) => f.text).join(" ") || "not cleared"}` });
+  if (spread > 0.01) conditions.push(`Lock the exchange rate: the two FX sources differ by ${(spread * 100).toFixed(1)}%.`);
+  if (input.assumedRate && fxRate && Math.abs(fxRate - input.assumedRate) / input.assumedRate > 0.02)
+    flags.push({ level: "warn", text: `The rate you planned with (${input.assumedRate}) is ${(((fxRate - input.assumedRate) / input.assumedRate) * 100).toFixed(1)}% off today's (${fxRate.toFixed(4)}).` });
+  if (isUS && dutyRate == null) conditions.push("US duty for this HS code is not a simple percentage: get a customs broker's quote before ordering.");
+  if (!isUS) conditions.push(`Import duty for ${input.destination?.names?.[0] || "this market"} is not checked here (EU TARIC / UK tariff): confirm it before ordering.`);
+  if (isUS && /^(cn|china)$/i.test(String(input.originCountry || "")))
+    conditions.push("China origin: Section 301 additional duty may apply (US chapter 99, 9903.88.xx). Confirm the list for this HTS code.");
+  if (/high|severe/i.test(intel.port?.congestion_level || "")) conditions.push(`${input.destination?.names?.[0]} is congested now (${intel.port.vessels_waiting} ships waiting, about ${Math.round(intel.port.wait_hours)} h): add the delay to the delivery date you promise.`);
+
+  let margin = null;
+  if (input.salePrice) margin = (Number(input.salePrice) - perUnit) / Number(input.salePrice);
+  let decision = "ORDER";
+  if (flags.some((f) => f.level === "block")) decision = "DON'T ORDER";
+  else if (margin != null && margin < 0) decision = "DON'T ORDER";
+  else if ((margin != null && input.targetMargin && margin < Number(input.targetMargin)) || conditions.length || flags.length) decision = "ORDER WITH CONDITIONS";
+
+  // What the same buyer would have concluded without Telegraph: their planned rate, no duty, no delay,
+  // no supplier screen.
+  const naiveGoods = q * unit * Number(input.assumedRate || fxRate);
+  const naive = naiveGoods + freight;
+  const naiveMargin = input.salePrice ? (Number(input.salePrice) - naive / q) / Number(input.salePrice) : null;
+
+  return {
+    currency: input.buyerCurrency, fxRate: fxRate && Number(fxRate.toFixed(6)), fxSpread: Number((spread * 100).toFixed(2)),
+    goods: r2(goods), freight: r2(freight), duty: duty == null ? null : r2(duty), dutyRate, delayDays: Number(waitDays.toFixed(1)), delayCost: r2(delayCost),
+    total: r2(total), perUnit: r2(perUnit), margin: margin == null ? null : Number((margin * 100).toFixed(1)),
+    decision, flags, conditions,
+    withoutTelegraph: { total: r2(naive), perUnit: r2(naive / q), margin: naiveMargin == null ? null : Number((naiveMargin * 100).toFixed(1)), decision: naiveMargin != null && naiveMargin < 0 ? "DON'T ORDER" : "ORDER" },
+    difference: { perUnit: r2(perUnit - naive / q), total: r2(total - naive) },
+  };
+}
+
+// Ask several FX miners the same question and score each against the independent source: shows which
+// sellers on the network can be trusted for this job (and which would have mispriced the order).
+export async function fxSurvey(from, to, miners) {
+  const independent = await fxIndependent(from, to).catch(() => null);
+  const out = [];
+  for (const m of miners) {
+    const a = await ask("CURRENCY_EXCHANGE_CONVERT", { from_currency: from, to_currency: to, amount: 1000 }, { miner: m });
+    const v = Number(a?.result?.converted_amount);
+    const rate = a?.ok && v > 0 ? v / 1000 : null;
+    out.push({ minerId: m, miner: a?.miner || null, answeredFor1000: a?.ok ? v : null, rate, offPct: rate && independent?.rate ? Number((((rate - independent.rate) / independent.rate) * 100).toFixed(2)) : null,
+      usable: Boolean(rate && independent?.rate && Math.abs(rate - independent.rate) / independent.rate <= FX_TOLERANCE), receipt: a?.receipt || null, error: a?.ok ? null : String(a?.error || "").slice(0, 120) });
+  }
+  return { pair: `${from}->${to}`, independent, miners: out };
+}
+
+// --- gather live intelligence and compute --------------------------------------------------------
+export async function beforeYouOrder(input) {
+  const port = findPort(input.destination);
+  if (!port) throw new Error(`Unknown destination port "${input.destination}"`);
+  const from = String(input.quoteCurrency || "USD").toUpperCase(), to = String(input.buyerCurrency || "USD").toUpperCase();
+  const t0 = Date.now();
+  const fxAsk = (miner) => ask("CURRENCY_EXCHANGE_CONVERT", { from_currency: from, to_currency: to, amount: 1000 }, { miner: miner.id });
+  const [fx1, fx2, portAns, independent, duty, supplier] = await Promise.all([
+    from === to ? null : fxAsk(FX_MINERS[0]),
+    from === to ? null : fxAsk(FX_MINERS[1]),
+    ask("LIVE_PORT_CONGESTION_GENERAL", { port: port.names[0] }, { miner: QUAY }),
+    from === to ? { source: "same currency", rate: 1 } : fxIndependent(from, to).catch(() => null),
+    port.code.startsWith("US") ? usDuty(input.hs).catch(() => null) : null,
+    input.supplier ? checkSupplier({ supplier: input.supplier, supplierCountry: input.supplierCountry || input.originCountry }) : null,
+  ]);
+  const rateOf = (a) => { const v = Number(a?.result?.converted_amount); return a?.ok && v > 0 ? v / 1000 : null; };
+  const rates = from === to ? [{ miner: "same currency", rate: 1 }] : [fx1, fx2].map((a, i) => {
+    const rate = rateOf(a), off = rate && independent?.rate ? Math.abs(rate - independent.rate) / independent.rate : 0;
+    return { miner: FX_MINERS[i].name, rate: off > FX_TOLERANCE ? null : rate, answered: rate, rejected: off > FX_TOLERANCE ? `${(off * 100).toFixed(1)}% off the independent rate` : null, receipt: a?.receipt || null };
+  });
+  const intel = { fx: { rates, independent }, port: portAns?.ok ? portAns.result : null, duty, supplier };
+  const result = landed({ ...input, destination: port }, intel);
+  // Each Telegraph answer agrees with the independent source?
+  const fxCheck = independent?.rate ? rates.filter((x) => x.rate).map((x) => ({ miner: x.miner, diffPct: Number((((x.rate - independent.rate) / independent.rate) * 100).toFixed(2)) })) : [];
+  const receipts = [fx1, fx2, portAns, supplier?.registry, supplier?.sanctions].filter((a) => a && a.receipt).map((a) => ({ intent: a.intent, miner: a.miner, receipt: a.receipt, priceUsdc: a.priceUsdc }));
+  return {
+    at: new Date().toISOString(), input: { ...input, destination: `${port.names[0]} (${port.code})` }, ms: Date.now() - t0,
+    result, evidence: {
+      fx: { telegraph: rates, independent, agreement: fxCheck },
+      port: portAns?.ok ? { miner: portAns.miner, ...portAns.result, receipt: portAns.receipt } : { error: portAns?.error },
+      duty, supplier: supplier ? { verdict: supplier.verdict, ofac: supplier.ofac?.matched ?? null } : null,
+    },
+    telegraph: { purchases: receipts.length, costUsdc: Number(receipts.reduce((s, x) => s + (x.priceUsdc || 0), 0).toFixed(3)), receipts },
+  };
+}

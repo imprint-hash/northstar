@@ -30,6 +30,28 @@ An importer paying an overseas supplier has two bad options today: pay up front 
 | Miner says clear, OFAC lists the name | blocked, and `SANCTIONS_SOURCES_DISAGREE` is shown |
 | Two stopped fixes in port, sources agree | `RELEASE` → supplier paid |
 
+## Before you order (use case #58: global trade profitability and market access)
+
+Before a buyer commits to an order, Northstar answers: *what will this really cost, landed, and is there anything stopping it?* Enter a supplier's quote (quantity, unit price, currency, HS code, origin, supplier, destination port) on the live site under **Before you order**, or `POST /api/before-you-order`.
+
+- **Exchange rate**, bought from **two Telegraph FX miners** and checked against an independent source (open.er-api.com). Any answer more than 3% off is thrown out and shown as rejected.
+- **Destination port congestion**, bought from Quay: ships waiting and hours, turned into the delay to plan for and the cost of capital tied up while the ship waits.
+- **Supplier check**: company registry + sanctions miner, plus the US Treasury OFAC list as a second opinion. A match on either blocks the order.
+- **US import duty** from the official **USITC Harmonized Tariff Schedule** for the HS code; China-origin goods get a Section 301 flag; non-US markets get "duty not checked" as an open requirement (never a guess).
+- **Result**: landed cost per unit, delay, margin, open requirements and a decision (*order / order with conditions / don't order*), **next to what the same buyer would have concluded without Telegraph** (their planned rate, no duty, no delay, no supplier screen).
+
+**Live runs** ([`docs/before-you-order.json`](docs/before-you-order.json), every answer with its Telegraph receipt):
+
+| Case | With Telegraph | Without |
+|---|---|---|
+| 1,000 wireless earbuds, China → Los Angeles | **order with conditions**: today's CNY rate is 7.4% off the buyer's plan, so $10.82/unit not $10.20 (+$622); US duty "Free" (HTS 8518.30.20) but a Section 301 check is outstanding; LA moderate congestion, ~1 day | order at $10.20 |
+| 500 t fuel oil, PJSC Rosneft → Rotterdam | **don't order**: sanctions miner and OFAC list both match | order (margin looked fine) |
+| 5,000 cotton T-shirts, Vietnam → Rotterdam | **order with conditions**: Rotterdam severely congested (52 ships, ~29 h); EU duty still to confirm | order |
+
+**Which FX sellers can be trusted for this job** (same run, 1,000 CNY → USD, independent rate 0.15006): PREFLIGHT, FinWire and LiveCert agree within 0.2%; **Open ER-API USD answered 1 (ignores the amount), FX Rate Mirror answered 1,359.91 (806% too high, the same number for every pair), Frankfurter returned nothing.** A buyer who trusted a random FX seller could have mispriced the order ninefold; Northstar only uses answers that agree with an independent source.
+
+Cost of evidence: 5 Telegraph purchases, about $0.05 per check.
+
 ## Problems met on real ships, and the fix
 
 - **Two ships called ELISE, 780 km apart.** Asking by name returned the wrong one. Deals now store the MMSI and ask by it.

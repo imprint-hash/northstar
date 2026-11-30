@@ -173,3 +173,15 @@ h3 { font: 600 15px var(--display); margin: 0; }
 .foot .brand-sm img { width: 22px; height: 22px; }
 .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
 @media (max-width: 760px) { .foot { padding: 24px 16px 40px; } .foot .brand-sm { margin-right: 0; width: 100%; } }
+
+/* Before you order */
+.order-out { max-width: 1100px; margin: 18px auto 0; display: grid; gap: 14px; }
+.ord-card { border: 1px solid var(--line, #24374a); border-radius: 16px; padding: 18px 20px; background: rgba(255,255,255,.03); }
+.ord-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+.ord-dec { font-weight: 800; font-size: 20px; padding: 4px 12px; border-radius: 999px; }
+.ord-dec.ok { background: #13402e; color: #4ade80; } .ord-dec.cond { background: #3d3214; color: #facc15; } .ord-dec.no { background: #44191a; color: #f87171; }
+.ord-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.ord-grid div { background: rgba(255,255,255,.04); border-radius: 10px; padding: 10px 12px; } .ord-grid b { display: block; font-size: 18px; } .ord-grid span { font-size: 12px; opacity: .7; }
+.ord-list { margin: 10px 0 0; padding-left: 18px; } .ord-list li { margin: 4px 0; }
+.ord-rec { font-family: ui-monospace, monospace; font-size: 12px; opacity: .75; word-break: break-all; }
+.ord-cmp { margin-top: 10px; font-size: 14px; }

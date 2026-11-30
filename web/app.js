@@ -254,3 +254,53 @@ $("#dealForm").addEventListener("submit", async (e) => {
 loadPorts();
 
 load(); setInterval(load, 20000);
+
+
+// ---- Before you order (#58) ----
+(() => {
+  const f = document.getElementById("orderForm"); if (!f) return;
+  const $o = (id) => document.getElementById(id);
+  const money = (n, c) => (n == null ? "—" : `${Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${c}`);
+  const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  fetch("/api/ports").then((r) => r.json()).then(({ ports }) => {
+    const sel = $o("oPort"); sel.innerHTML = ports.map((p) => `<option ${p.name === "Los Angeles" ? "selected" : ""}>${e(p.name)}</option>`).join("");
+  }).catch(() => {});
+  function card(run, title) {
+    const r = run.result, c = r.currency, ev = run.evidence;
+    const cls = r.decision === "ORDER" ? "ok" : r.decision === "DON'T ORDER" ? "no" : "cond";
+    const fx = (ev.fx.telegraph || []).map((x) => `${e(x.miner)}: ${x.rate ?? "rejected"}${x.rejected ? ` (${e(x.rejected)})` : ""}`).join(" · ");
+    return `<article class="ord-card">
+      <div class="ord-head"><h3>${e(title || run.input.destination)}</h3><span class="ord-dec ${cls}">${e(r.decision)}</span></div>
+      <div class="ord-grid">
+        <div><span>Landed cost per unit</span><b>${money(r.perUnit, c)}</b></div>
+        <div><span>Total landed</span><b>${money(r.total, c)}</b></div>
+        <div><span>US duty</span><b>${r.duty == null ? "not checked" : money(r.duty, c)}</b></div>
+        <div><span>Port delay to plan for</span><b>${r.delayDays} days</b></div>
+        <div><span>Margin</span><b>${r.margin == null ? "—" : r.margin + "%"}</b></div>
+      </div>
+      <p class="ord-cmp"><b>Without Telegraph:</b> ${money(r.withoutTelegraph.perUnit, c)} per unit, margin ${r.withoutTelegraph.margin ?? "—"}%, decision <b>${e(r.withoutTelegraph.decision)}</b>. Difference: ${money(r.difference.perUnit, c)} per unit (${money(r.difference.total, c)} on the order).</p>
+      ${r.flags.length ? `<ul class="ord-list">${r.flags.map((x) => `<li>⚠ ${e(x.text)}</li>`).join("")}</ul>` : ""}
+      ${r.conditions.length ? `<ul class="ord-list">${r.conditions.map((x) => `<li>☐ ${e(x)}</li>`).join("")}</ul>` : ""}
+      <p class="ord-cmp">FX (${e(run.input.quoteCurrency)}→${e(run.input.buyerCurrency)}) · ${fx} · independent ${ev.fx.independent?.rate ?? "—"} (${e(ev.fx.independent?.source || "")})</p>
+      <p class="ord-cmp">Port: ${ev.port.vessels_waiting ?? "—"} ships waiting, ~${Math.round(ev.port.wait_hours ?? 0)} h, ${e(ev.port.congestion_level || "no reading")} (${e(ev.port.miner || "Quay")})${ev.duty ? ` · Duty: HTS ${e(ev.duty.hts)} "${e(ev.duty.general)}" (${e(ev.duty.source)})` : ""}</p>
+      <p class="ord-rec">${run.telegraph.purchases} Telegraph purchases, ${run.telegraph.costUsdc} USDC · receipts: ${run.telegraph.receipts.map((x) => e(x.receipt.slice(0, 10)) + "…").join(" ")}</p>
+    </article>`;
+  }
+  fetch("/api/before-you-order/examples").then((r) => r.json()).then((d) => {
+    if (!d.runs) return;
+    $o("orderOut").innerHTML = `<p class="muted small">Saved live runs (${new Date(d.at).toLocaleString()}):</p>` + d.runs.map((r) => card(r, r.case)).join("");
+  }).catch(() => {});
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const body = { quantity: $o("oQty").value, unitPrice: $o("oPrice").value, quoteCurrency: $o("oQCur").value, freight: $o("oFreight").value, hs: $o("oHs").value, originCountry: $o("oOrigin").value,
+      supplier: $o("oSupplier").value, destination: $o("oPort").value, buyerCurrency: $o("oBCur").value, assumedRate: $o("oAssumed").value || null, salePrice: $o("oSale").value || null, targetMargin: $o("oTarget").value || null };
+    $o("oSubmit").disabled = true; $o("oNote").textContent = "Buying answers from Telegraph…";
+    try {
+      const r = await fetch("/api/before-you-order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok) $o("oNote").textContent = d.error || "Something went wrong.";
+      else { $o("oNote").textContent = `Done in ${(d.ms / 1000).toFixed(0)} s.`; $o("orderOut").insertAdjacentHTML("afterbegin", card(d, "Your order")); }
+    } catch { $o("oNote").textContent = "Could not reach Northstar."; }
+    $o("oSubmit").disabled = false;
+  });
+})();

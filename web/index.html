@@ -15,7 +15,7 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <header class="top">
   <a class="brand" href="#"><img src="logo.svg" alt=""><span>Northstar</span></a>
-  <nav><a href="#app">Deals</a><a href="#new">Create a deal</a><a href="#how">How it works</a><a href="https://github.com/imprint-hash/quay" target="_blank" rel="noopener">Quay miner</a></nav>
+  <nav><a href="#app">Deals</a><a href="#new">Create a deal</a><a href="#order">Before you order</a><a href="#how">How it works</a><a href="https://github.com/imprint-hash/quay" target="_blank" rel="noopener">Quay miner</a></nav>
   <span class="chain-pill"><i></i>Solana devnet</span>
 </header>
 
@@ -94,6 +94,39 @@
     </div>
     <p class="fine">Demo: the money is test USDC on Solana devnet from Northstar's demo buyer wallet, and it is paid to a demo supplier wallet. The supplier name you enter is checked live against a company registry, a Telegraph sanctions miner and the US Treasury OFAC list. In production your own wallet signs this step.</p>
   </form>
+</section>
+
+<section class="new" id="order" aria-labelledby="orderTitle">
+  <div class="new-head">
+    <p class="eyebrow">Before you order</p>
+    <h2 id="orderTitle">What will this order really cost, and can you take it?</h2>
+    <p class="muted">Enter a supplier's quote. Northstar buys today's exchange rate from two Telegraph miners (and throws out any that disagree with an independent source), the live congestion at your destination port from Quay, and a supplier check (registry, sanctions, US Treasury list). It adds the official US duty rate and shows the landed cost per unit, the delay you should plan for, what's still unchecked, and whether to order, next to what you'd have concluded without it.</p>
+  </div>
+  <form class="bol" id="orderForm" novalidate>
+    <fieldset class="grid2">
+      <legend><span class="n">1</span> The quote</legend>
+      <label>Quantity<input id="oQty" type="number" min="1" value="1000" required></label>
+      <label>Unit price<input id="oPrice" type="number" min="0" step="0.01" value="60" required></label>
+      <label>Quote currency<input id="oQCur" maxlength="3" value="CNY"></label>
+      <label>Freight to port (your currency)<input id="oFreight" type="number" min="0" value="1800"></label>
+      <label>HS code (for US duty)<input id="oHs" maxlength="14" value="8518.30.20"></label>
+      <label>Made in (country)<input id="oOrigin" maxlength="40" value="CN"></label>
+    </fieldset>
+    <fieldset class="grid2">
+      <legend><span class="n">2</span> Supplier and destination</legend>
+      <label>Supplier company<input id="oSupplier" maxlength="80" value="Anker Innovations"></label>
+      <label>Destination port<select id="oPort"><option>Los Angeles</option></select></label>
+      <label>Your currency<input id="oBCur" maxlength="3" value="USD"></label>
+      <label>Rate you planned with (optional)<input id="oAssumed" type="number" step="0.0001" value="0.14"></label>
+      <label>Your sale price per unit<input id="oSale" type="number" step="0.01" value="19.99"></label>
+      <label>Target margin<input id="oTarget" type="number" step="0.01" min="0" max="1" value="0.3"></label>
+    </fieldset>
+    <div class="bol-foot">
+      <button class="btn primary" id="oSubmit" type="submit">Check before ordering</button>
+      <p class="demo-note" id="oNote" role="status">Takes 20–80 s: each answer is a paid Telegraph purchase.</p>
+    </div>
+  </form>
+  <div class="order-out" id="orderOut" aria-live="polite"></div>
 </section>
 
 <section class="how" id="how">
