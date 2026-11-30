@@ -36,7 +36,7 @@ export async function usDuty(hs) {
   const r = await fetch(`https://hts.usitc.gov/reststop/search?keyword=${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(20e3) });
   const rows = await r.json();
   const digits = code.replace(/\./g, "");
-  const line = rows.filter((x) => x.general != null && String(x.htsno).replace(/\./g, "").startsWith(digits.slice(0, 6)))
+  const line = rows.filter((x) => String(x.general || "").trim() && String(x.htsno).replace(/\./g, "").startsWith(digits.slice(0, 6)))
     .sort((a, b) => String(b.htsno).length - String(a.htsno).length)[0];
   if (!line) return null;
   return { source: "USITC Harmonized Tariff Schedule", hts: line.htsno, description: line.description, general: line.general, rate: parseRate(line.general) };

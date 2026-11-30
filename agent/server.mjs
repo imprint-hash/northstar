@@ -153,7 +153,7 @@ http.createServer(async (req, res) => {
       let body = {}; try { body = JSON.parse(raw || "{}"); } catch {}
       try { const [c, b] = await openUserDeal(body); return send(res, c, b); } catch (e) { return send(res, 500, { error: "Could not open the escrow: " + e.message }); }
     }
-    if (u.pathname === "/api/before-you-order/examples") { try { return send(res, 200, fs.readFileSync(path.join(path.dirname(WEB), "docs", "before-you-order.json"))); } catch { return send(res, 404, { error: "no saved runs" }); } }
+    if (u.pathname === "/api/before-you-order/examples") { try { return send(res, 200, JSON.parse(fs.readFileSync(path.join(path.dirname(WEB), "docs", "before-you-order.json"), "utf8"))); } catch { return send(res, 404, { error: "no saved runs" }); } }
     if (u.pathname === "/api/before-you-order" && req.method === "POST") {
       let raw = ""; for await (const c of req) { raw += c; if (raw.length > 3000) break; }
       let b = {}; try { b = JSON.parse(raw || "{}"); } catch {}
