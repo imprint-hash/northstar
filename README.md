@@ -63,7 +63,7 @@ Cost of evidence: 5 Telegraph purchases, about $0.05 per check.
 ## Proof
 
 - [`docs/e2e-devnet.json`](docs/e2e-devnet.json), live on devnet: open → record check → **a stranger's release refused** → verifier release (seller +120) · **refund before the deadline refused** → **release after the deadline refused** → refund (buyer +50).
-- `npm test`: 28 tests, including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
+- `npm test`: 36 tests (8 on the Before-you-order landed-cost maths), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
 - Every round on the live site shows the Telegraph receipt for each answer and the Solana transaction for each on-chain record.
 
 ## Telegraph purchases
