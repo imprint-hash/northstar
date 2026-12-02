@@ -268,21 +268,21 @@ load(); setInterval(load, 20000);
   function card(run, title) {
     const r = run.result, c = r.currency, ev = run.evidence;
     const cls = r.decision === "ORDER" ? "ok" : r.decision === "DON'T ORDER" ? "no" : "cond";
-    const fx = (ev.fx.telegraph || []).map((x) => `${e(x.miner)}: ${x.rate != null ? Number(x.rate).toFixed(4) : "rejected"}${x.rejected ? ` (${e(x.rejected)})` : ""}`).join(" · ");
+    const fx = (ev.fx.telegraph || []).map((x) => `${e(x.miner)}: ${x.rate != null ? Number(Number(x.rate).toPrecision(4)) : "rejected"}${x.rejected ? ` (${e(x.rejected)})` : ""}`).join(" · ");
     return `<article class="ord-card">
       <div class="ord-head"><h3>${e(title || run.input.destination)}</h3><span class="ord-dec ${cls}">${e(r.decision)}</span></div>
       <div class="ord-grid">
         <div><span>Landed cost per unit</span><b>${money(r.perUnit, c)}</b></div>
         <div><span>Total landed</span><b>${money(r.total, c)}</b></div>
-        <div><span>US duty</span><b>${r.duty == null ? "not checked" : money(r.duty, c)}</b></div>
+        <div><span>${e(r.dutyMarket || "Import")} duty</span><b>${r.duty == null ? "not checked" : money(r.duty, c)}</b></div>
         <div><span>Port delay to plan for</span><b>${r.delayDays} ${r.delayDays == 1 ? "day" : "days"}</b></div>
         <div><span>Margin</span><b>${r.margin == null ? "—" : r.margin + "%"}</b></div>
       </div>
       <p class="ord-cmp"><b>Without Telegraph:</b> ${money(r.withoutTelegraph.perUnit, c)} per unit, margin ${r.withoutTelegraph.margin ?? "—"}%, decision <b>${e(r.withoutTelegraph.decision)}</b>. Difference: ${money(r.difference.perUnit, c)} per unit (${money(r.difference.total, c)} on the order).</p>
       ${r.flags.length ? `<ul class="ord-list">${r.flags.map((x) => `<li>⚠ ${e(x.text)}</li>`).join("")}</ul>` : ""}
       ${r.conditions.length ? `<ul class="ord-list">${r.conditions.map((x) => `<li>☐ ${e(x)}</li>`).join("")}</ul>` : ""}
-      <p class="ord-cmp">FX (${e(run.input.quoteCurrency)}→${e(run.input.buyerCurrency)}) · ${fx} · independent ${ev.fx.independent?.rate != null ? Number(ev.fx.independent.rate).toFixed(4) : "—"} (${e(ev.fx.independent?.source || "")})</p>
-      <p class="ord-cmp">Port: ${ev.port.vessels_waiting ?? "—"} ships waiting, ~${Math.round(ev.port.wait_hours ?? 0)} h, ${e(ev.port.congestion_level || "no reading")} (${e(ev.port.miner || "Quay")})${ev.duty ? ` · Duty: HTS ${e(ev.duty.hts)} "${e(ev.duty.general)}" (${e(ev.duty.source)})` : ""}</p>
+      <p class="ord-cmp">FX (${e(run.input.quoteCurrency)}→${e(run.input.buyerCurrency)}) · ${fx} · independent ${ev.fx.independent?.rate != null ? Number(Number(ev.fx.independent.rate).toPrecision(4)) : "—"} (${e(ev.fx.independent?.source || "")})</p>
+      <p class="ord-cmp">Port: ${ev.port.vessels_waiting ?? "—"} ships waiting, ~${Math.round(ev.port.wait_hours ?? 0)} h, ${e(ev.port.congestion_level || "no reading")} (${e(ev.port.miner || "Quay")})${ev.duty ? ` · Duty: ${ev.duty.hts ? `HTS ${e(ev.duty.hts)}` : `code ${e(ev.duty.commodity)}`} "${e(ev.duty.general)}"${ev.duty.preferential ? `, ${e(ev.duty.preferential.origin)} preferential "${e(ev.duty.preferential.general)}"` : ""} (${e(ev.duty.source)})` : ""}</p>
       <p class="ord-rec">${run.telegraph.purchases} Telegraph purchases, ${run.telegraph.costUsdc} USDC · receipts: ${run.telegraph.receipts.map((x) => e(x.receipt.slice(0, 10)) + "…").join(" ")}</p>
     </article>`;
   }

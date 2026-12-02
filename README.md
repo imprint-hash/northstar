@@ -37,7 +37,7 @@ Before a buyer commits to an order, Northstar answers: *what will this really co
 - **Exchange rate**, bought from **two Telegraph FX miners** and checked against an independent source (open.er-api.com). Any answer more than 3% off is thrown out and shown as rejected.
 - **Destination port congestion**, bought from Quay: ships waiting and hours, turned into the delay to plan for and the cost of capital tied up while the ship waits.
 - **Supplier check**: company registry + sanctions miner, plus the US Treasury OFAC list as a second opinion. A match on either blocks the order.
-- **US import duty** from the official **USITC Harmonized Tariff Schedule** for the HS code; China-origin goods get a Section 301 flag; non-US markets get "duty not checked" as an open requirement (never a guess).
+- **Import duty for the US, UK and EU** from official schedules: the **USITC Harmonized Tariff Schedule** (US; China-origin goods get a Section 301 flag) and HMRC's **UK Online Trade Tariff** (UK, and its XI service for the **EU Common Customs Tariff**). For the UK and EU it takes the third-country rate and shows the origin country's trade-agreement rate as a condition ("needs proof of origin"), never as an assumption. Other markets get "duty not checked" as an open requirement (never a guess).
 - **Result**: landed cost per unit, delay, margin, open requirements and a decision (*order / order with conditions / don't order*), **next to what the same buyer would have concluded without Telegraph** (their planned rate, no duty, no delay, no supplier screen).
 
 **Live runs** ([`docs/before-you-order.json`](docs/before-you-order.json), every answer with its Telegraph receipt):
@@ -47,6 +47,8 @@ Before a buyer commits to an order, Northstar answers: *what will this really co
 | 1,000 wireless earbuds, China → Los Angeles | **order with conditions**: today's CNY rate is 7.4% off the buyer's plan, so $10.82/unit not $10.20 (+$622); US duty "Free" (HTS 8518.30.20) but a Section 301 check is outstanding; LA moderate congestion, ~1 day | order at $10.20 |
 | 500 t fuel oil, PJSC Rosneft → Rotterdam | **don't order**: sanctions miner and OFAC list both match | order (margin looked fine) |
 | 5,000 cotton T-shirts, Vietnam → Rotterdam | **order with conditions**: Rotterdam severely congested (52 ships, ~29 h); EU duty still to confirm | order |
+| 3,000 cotton T-shirts, Vietnam → Felixstowe (UK), 2 Dec | **order with conditions**: UK duty 12% (code 6109100090) = £1,206, £3.75/unit landed not £3.43; 0% possible under the UK–Vietnam deal **only with proof of origin**, so ask the supplier first | order at £3.43 |
+| 3,000 cotton T-shirts, Vietnam → Rotterdam (EU), 2 Dec | **order with conditions**: EU duty 12% = €1,359, €4.23/unit landed not €3.78; 0% under the EU–Vietnam deal with proof of origin | order at €3.78 |
 
 **Which FX sellers can be trusted for this job** (same run, 1,000 CNY → USD, independent rate 0.15006): PREFLIGHT, FinWire and LiveCert agree within 0.2%; **Open ER-API USD answered 1 (ignores the amount), FX Rate Mirror answered 1,359.91 (806% too high, the same number for every pair), Frankfurter returned nothing.** A buyer who trusted a random FX seller could have mispriced the order ninefold; Northstar only uses answers that agree with an independent source.
 
@@ -63,7 +65,7 @@ Cost of evidence: 5 Telegraph purchases, about $0.05 per check.
 ## Proof
 
 - [`docs/e2e-devnet.json`](docs/e2e-devnet.json), live on devnet: open → record check → **a stranger's release refused** → verifier release (seller +120) · **refund before the deadline refused** → **release after the deadline refused** → refund (buyer +50).
-- `npm test`: 36 tests (8 on the Before-you-order landed-cost maths), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
+- `npm test`: 37 tests (9 on the Before-you-order landed-cost maths, incl. UK/EU duty and trade-agreement conditions), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
 - Every round on the live site shows the Telegraph receipt for each answer and the Solana transaction for each on-chain record.
 
 ## Telegraph purchases

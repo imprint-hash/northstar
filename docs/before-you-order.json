@@ -1,540 +1,797 @@
 {
- "note": "Live runs of Northstar's Before-you-order check (Telegraph use case #58, Alibaba: global trade profitability and market access). Every Telegraph answer carries its receipt.",
- "at": "2026-11-30T18:54:22.638Z",
- "runs": [
-  {
-   "case": "A. Wireless earbuds, China to Los Angeles",
-   "at": "2026-11-30T18:53:09.299Z",
-   "input": {
-    "quantity": 1000,
-    "unitPrice": 60,
-    "quoteCurrency": "CNY",
-    "buyerCurrency": "USD",
-    "freight": 1800,
-    "assumedRate": 0.14,
-    "salePrice": 19.99,
-    "targetMargin": 0.3,
-    "hs": "8518.30.20",
-    "originCountry": "CN",
-    "supplier": "Anker Innovations",
-    "supplierCountry": "CN",
-    "destination": "Los Angeles (USLAX)"
-   },
-   "ms": 13264,
-   "result": {
-    "currency": "USD",
-    "fxRate": 0.15032,
-    "fxSpread": 0,
-    "goods": 9019.21,
-    "freight": 1800,
-    "duty": 0,
-    "dutyRate": 0,
-    "delayDays": 1,
-    "delayCost": 2.93,
-    "total": 10822.13,
-    "perUnit": 10.82,
-    "margin": 45.9,
-    "decision": "ORDER WITH CONDITIONS",
-    "flags": [
-     {
-      "level": "warn",
-      "text": "The rate you planned with (0.14) is 7.4% off today's (0.1503)."
-     }
-    ],
-    "conditions": [
-     "China origin: Section 301 additional duty may apply (US chapter 99, 9903.88.xx). Confirm the list for this HTS code."
-    ],
-    "withoutTelegraph": {
-     "total": 10200,
-     "perUnit": 10.2,
-     "margin": 49,
-     "decision": "ORDER"
-    },
-    "difference": {
-     "perUnit": 0.62,
-     "total": 622.13
-    }
-   },
-   "evidence": {
-    "fx": {
-     "telegraph": [
-      {
-       "miner": "PREFLIGHT",
-       "rate": 0.1503201236,
-       "answered": 0.1503201236,
-       "rejected": null,
-       "receipt": "0xb424cc17394c8fd95471e80cb1b6fdb378b72147a454d552f3d7158f88b96c74"
+  "note": "Live runs of Northstar's Before-you-order check (Telegraph use case #58, Alibaba: global trade profitability and market access). Every Telegraph answer carries its receipt.",
+  "at": "2026-12-02T10:22:49.177Z",
+  "runs": [
+    {
+      "case": "A. Wireless earbuds, China to Los Angeles",
+      "at": "2026-11-30T18:53:09.299Z",
+      "input": {
+        "quantity": 1000,
+        "unitPrice": 60,
+        "quoteCurrency": "CNY",
+        "buyerCurrency": "USD",
+        "freight": 1800,
+        "assumedRate": 0.14,
+        "salePrice": 19.99,
+        "targetMargin": 0.3,
+        "hs": "8518.30.20",
+        "originCountry": "CN",
+        "supplier": "Anker Innovations",
+        "supplierCountry": "CN",
+        "destination": "Los Angeles (USLAX)"
       },
-      {
-       "miner": "FinWire",
-       "rate": 0.15032012363395517,
-       "answered": 0.15032012363395517,
-       "rejected": null,
-       "receipt": "0x5c0a5d96b3f21c3efd51d0c12c3a08ed0e84b607155db29833e4250c151e797c"
+      "ms": 13264,
+      "result": {
+        "currency": "USD",
+        "fxRate": 0.15032,
+        "fxSpread": 0,
+        "goods": 9019.21,
+        "freight": 1800,
+        "duty": 0,
+        "dutyRate": 0,
+        "delayDays": 1,
+        "delayCost": 2.93,
+        "total": 10822.13,
+        "perUnit": 10.82,
+        "margin": 45.9,
+        "decision": "ORDER WITH CONDITIONS",
+        "flags": [
+          {
+            "level": "warn",
+            "text": "The rate you planned with (0.14) is 7.4% off today's (0.1503)."
+          }
+        ],
+        "conditions": [
+          "China origin: Section 301 additional duty may apply (US chapter 99, 9903.88.xx). Confirm the list for this HTS code."
+        ],
+        "withoutTelegraph": {
+          "total": 10200,
+          "perUnit": 10.2,
+          "margin": 49,
+          "decision": "ORDER"
+        },
+        "difference": {
+          "perUnit": 0.62,
+          "total": 622.13
+        }
+      },
+      "evidence": {
+        "fx": {
+          "telegraph": [
+            {
+              "miner": "PREFLIGHT",
+              "rate": 0.1503201236,
+              "answered": 0.1503201236,
+              "rejected": null,
+              "receipt": "0xb424cc17394c8fd95471e80cb1b6fdb378b72147a454d552f3d7158f88b96c74"
+            },
+            {
+              "miner": "FinWire",
+              "rate": 0.15032012363395517,
+              "answered": 0.15032012363395517,
+              "rejected": null,
+              "receipt": "0x5c0a5d96b3f21c3efd51d0c12c3a08ed0e84b607155db29833e4250c151e797c"
+            }
+          ],
+          "independent": {
+            "source": "open.er-api.com",
+            "rate": 0.150062,
+            "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
+          },
+          "agreement": [
+            {
+              "miner": "PREFLIGHT",
+              "diffPct": 0.17
+            },
+            {
+              "miner": "FinWire",
+              "diffPct": 0.17
+            }
+          ]
+        },
+        "port": {
+          "miner": "Quay",
+          "port": "Los Angeles",
+          "vessels_waiting": 13,
+          "wait_hours": 23.7,
+          "congestion_level": "moderate",
+          "as_of": "2026-11-30T18:53:06.059Z",
+          "receipt": "0x4f056ec479d5b8f1968e5f2ad8c711ab2a8a69d43e5e5ceb9c264b7c46ba757f"
+        },
+        "duty": {
+          "source": "USITC Harmonized Tariff Schedule",
+          "hts": "8518.30.20.00",
+          "description": "Other",
+          "general": "Free",
+          "rate": 0
+        },
+        "supplier": {
+          "verdict": {
+            "ok": true,
+            "company": null,
+            "sanctionsClear": true,
+            "ofacChecked": true,
+            "flags": [
+              {
+                "level": "warn",
+                "code": "REGISTRY_NO_RECORD",
+                "text": "No registry record returned for the supplier."
+              }
+            ]
+          },
+          "ofac": false
+        }
+      },
+      "telegraph": {
+        "purchases": 5,
+        "costUsdc": 0.05,
+        "receipts": [
+          {
+            "intent": "CURRENCY_EXCHANGE_CONVERT",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0xb424cc17394c8fd95471e80cb1b6fdb378b72147a454d552f3d7158f88b96c74",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "CURRENCY_EXCHANGE_CONVERT",
+            "miner": "FinWire Currency Exchange",
+            "receipt": "0x5c0a5d96b3f21c3efd51d0c12c3a08ed0e84b607155db29833e4250c151e797c",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "LIVE_PORT_CONGESTION_GENERAL",
+            "miner": "Quay",
+            "receipt": "0x4f056ec479d5b8f1968e5f2ad8c711ab2a8a69d43e5e5ceb9c264b7c46ba757f",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0x02e28d1febbad70bb6451b203335513c315fbad6e34aab96a489aa75c4212df1",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "miner": "ChainSight — Universal Intelligence & Data Oracle",
+            "receipt": "0x41c3b6e17e7afcb9876d116d5cf1339aff6b1924f5e419b7a90dbd7fb58be589",
+            "priceUsdc": 0.01
+          }
+        ]
       }
-     ],
-     "independent": {
+    },
+    {
+      "case": "B. Fuel oil from a sanctioned supplier, Russia to Rotterdam",
+      "at": "2026-11-30T18:53:18.170Z",
+      "input": {
+        "quantity": 500,
+        "unitPrice": 520,
+        "quoteCurrency": "USD",
+        "buyerCurrency": "EUR",
+        "freight": 9000,
+        "assumedRate": 0.92,
+        "salePrice": 640,
+        "targetMargin": 0.08,
+        "originCountry": "RU",
+        "supplier": "PJSC Rosneft Oil Company",
+        "supplierCountry": "RU",
+        "destination": "Rotterdam (NLRTM)"
+      },
+      "ms": 8866,
+      "result": {
+        "currency": "EUR",
+        "fxRate": 0.917936,
+        "fxSpread": 0,
+        "goods": 238663.48,
+        "freight": 9000,
+        "duty": null,
+        "dutyRate": null,
+        "delayDays": 1.2,
+        "delayCost": 81.14,
+        "total": 247744.63,
+        "perUnit": 495.49,
+        "margin": 22.6,
+        "decision": "DON'T ORDER",
+        "flags": [
+          {
+            "level": "block",
+            "text": "Supplier check failed: No registry record returned for the supplier. Sanctions match: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY. On the US Treasury OFAC SDN list: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY (UKRAINE-EO13662 RUSSIA-EO14024)."
+          }
+        ],
+        "conditions": [
+          "Import duty for Rotterdam is not checked here (EU TARIC / UK tariff): confirm it before ordering.",
+          "Rotterdam is congested now (52 ships waiting, about 29 h): add the delay to the delivery date you promise."
+        ],
+        "withoutTelegraph": {
+          "total": 248200,
+          "perUnit": 496.4,
+          "margin": 22.4,
+          "decision": "ORDER"
+        },
+        "difference": {
+          "perUnit": -0.91,
+          "total": -455.37
+        }
+      },
+      "evidence": {
+        "fx": {
+          "telegraph": [
+            {
+              "miner": "PREFLIGHT",
+              "rate": 0.9179364788000001,
+              "answered": 0.9179364788000001,
+              "rejected": null,
+              "receipt": "0x061b0b9c1b10e62c4fb5ac3af0e9c7e289189bd406d53bfbf99f30c33e6839ba"
+            },
+            {
+              "miner": "FinWire",
+              "rate": 0.9179364787956673,
+              "answered": 0.9179364787956673,
+              "rejected": null,
+              "receipt": "0xc427949b7fa45fab34e62c42e81a4151b17f4c80dee3c9127f79e8bf54051c6c"
+            }
+          ],
+          "independent": {
+            "source": "open.er-api.com",
+            "rate": 0.914315,
+            "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
+          },
+          "agreement": [
+            {
+              "miner": "PREFLIGHT",
+              "diffPct": 0.4
+            },
+            {
+              "miner": "FinWire",
+              "diffPct": 0.4
+            }
+          ]
+        },
+        "port": {
+          "miner": "Quay",
+          "port": "Rotterdam",
+          "vessels_waiting": 52,
+          "wait_hours": 28.7,
+          "congestion_level": "severe",
+          "as_of": "2026-11-30T18:53:16.262Z",
+          "receipt": "0x557f1e14a1b0553e5cebe64ef36b211ba0e5e5e4acd523c75ebd63329468e5f1"
+        },
+        "duty": null,
+        "supplier": {
+          "verdict": {
+            "ok": false,
+            "company": null,
+            "sanctionsClear": false,
+            "ofacChecked": true,
+            "flags": [
+              {
+                "level": "warn",
+                "code": "REGISTRY_NO_RECORD",
+                "text": "No registry record returned for the supplier."
+              },
+              {
+                "level": "block",
+                "code": "SANCTIONS_MATCH",
+                "text": "Sanctions match: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY."
+              },
+              {
+                "level": "block",
+                "code": "OFAC_SDN_MATCH",
+                "text": "On the US Treasury OFAC SDN list: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY (UKRAINE-EO13662 RUSSIA-EO14024)."
+              }
+            ]
+          },
+          "ofac": true
+        }
+      },
+      "telegraph": {
+        "purchases": 5,
+        "costUsdc": 0.05,
+        "receipts": [
+          {
+            "intent": "CURRENCY_EXCHANGE_CONVERT",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0x061b0b9c1b10e62c4fb5ac3af0e9c7e289189bd406d53bfbf99f30c33e6839ba",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "CURRENCY_EXCHANGE_CONVERT",
+            "miner": "FinWire Currency Exchange",
+            "receipt": "0xc427949b7fa45fab34e62c42e81a4151b17f4c80dee3c9127f79e8bf54051c6c",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "LIVE_PORT_CONGESTION_GENERAL",
+            "miner": "Quay",
+            "receipt": "0x557f1e14a1b0553e5cebe64ef36b211ba0e5e5e4acd523c75ebd63329468e5f1",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0x7caf39e579acc835e78d79c755a1c373914fd5f2988088d166605528d8a1abab",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "miner": "ChainSight — Universal Intelligence & Data Oracle",
+            "receipt": "0xcff2a71b5b5e526ae97697c37722c6c802b5847aeecaec7e778862e7c5b18d65",
+            "priceUsdc": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "case": "C. Cotton T-shirts, Vietnam to Rotterdam",
+      "at": "2026-11-30T18:53:31.916Z",
+      "input": {
+        "quantity": 5000,
+        "unitPrice": 3.2,
+        "quoteCurrency": "USD",
+        "buyerCurrency": "EUR",
+        "freight": 2600,
+        "assumedRate": 0.9,
+        "salePrice": 9.5,
+        "targetMargin": 0.35,
+        "originCountry": "VN",
+        "supplier": "Viet Tien Garment Corporation",
+        "supplierCountry": "VN",
+        "destination": "Rotterdam (NLRTM)"
+      },
+      "ms": 13746,
+      "result": {
+        "currency": "EUR",
+        "fxRate": 0.917936,
+        "fxSpread": 0,
+        "goods": 14686.98,
+        "freight": 2600,
+        "duty": null,
+        "dutyRate": null,
+        "delayDays": 1.2,
+        "delayCost": 5.66,
+        "total": 17292.65,
+        "perUnit": 3.46,
+        "margin": 63.6,
+        "decision": "ORDER WITH CONDITIONS",
+        "flags": [],
+        "conditions": [
+          "Import duty for Rotterdam is not checked here (EU TARIC / UK tariff): confirm it before ordering.",
+          "Rotterdam is congested now (52 ships waiting, about 29 h): add the delay to the delivery date you promise."
+        ],
+        "withoutTelegraph": {
+          "total": 17000,
+          "perUnit": 3.4,
+          "margin": 64.2,
+          "decision": "ORDER"
+        },
+        "difference": {
+          "perUnit": 0.06,
+          "total": 292.65
+        }
+      },
+      "evidence": {
+        "fx": {
+          "telegraph": [
+            {
+              "miner": "PREFLIGHT",
+              "rate": 0.9179364788000001,
+              "answered": 0.9179364788000001,
+              "rejected": null,
+              "receipt": "0xe98b1ab7e7a35f4e4ee18bfca7310b8f42ac07fe41803dbd9038545a81ac8ccb"
+            },
+            {
+              "miner": "FinWire",
+              "rate": 0.9179364787956673,
+              "answered": 0.9179364787956673,
+              "rejected": null,
+              "receipt": "0x9ad13a72b501762881ce991aa0995742ff4027362bf9347a66fc006af095be0f"
+            }
+          ],
+          "independent": {
+            "source": "open.er-api.com",
+            "rate": 0.914315,
+            "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
+          },
+          "agreement": [
+            {
+              "miner": "PREFLIGHT",
+              "diffPct": 0.4
+            },
+            {
+              "miner": "FinWire",
+              "diffPct": 0.4
+            }
+          ]
+        },
+        "port": {
+          "miner": "Quay",
+          "port": "Rotterdam",
+          "vessels_waiting": 52,
+          "wait_hours": 28.7,
+          "congestion_level": "severe",
+          "as_of": "2026-11-30T18:53:26.130Z",
+          "receipt": "0xdea973e3edc8e653c3220d705ab8f468c352ec87dba4f4135113be4913e94bca"
+        },
+        "duty": null,
+        "supplier": {
+          "verdict": {
+            "ok": true,
+            "company": null,
+            "sanctionsClear": true,
+            "ofacChecked": true,
+            "flags": [
+              {
+                "level": "warn",
+                "code": "REGISTRY_NO_RECORD",
+                "text": "No registry record returned for the supplier."
+              }
+            ]
+          },
+          "ofac": false
+        }
+      },
+      "telegraph": {
+        "purchases": 5,
+        "costUsdc": 0.05,
+        "receipts": [
+          {
+            "intent": "CURRENCY_EXCHANGE_CONVERT",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0xe98b1ab7e7a35f4e4ee18bfca7310b8f42ac07fe41803dbd9038545a81ac8ccb",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "CURRENCY_EXCHANGE_CONVERT",
+            "miner": "FinWire Currency Exchange",
+            "receipt": "0x9ad13a72b501762881ce991aa0995742ff4027362bf9347a66fc006af095be0f",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "LIVE_PORT_CONGESTION_GENERAL",
+            "miner": "Quay",
+            "receipt": "0xdea973e3edc8e653c3220d705ab8f468c352ec87dba4f4135113be4913e94bca",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0xde84cbf48d9bc53b0f69ec16269b0807281d837715548f6b9ab3fb36b6cf1e3f",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "miner": "ChainSight — Universal Intelligence & Data Oracle",
+            "receipt": "0xa894323a791d71f4d0465637433f15f1cbc6d1dba1817184774e95e658d78fdb",
+            "priceUsdc": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "case": "D. Cotton T-shirts, Vietnam to Felixstowe (UK)",
+      "at": "2026-12-02T10:22:31.605Z",
+      "input": {
+        "quantity": 3000,
+        "unitPrice": 85000,
+        "quoteCurrency": "VND",
+        "freight": 2400,
+        "salePrice": 9.99,
+        "targetMargin": 0.35,
+        "hs": "6109.10",
+        "originCountry": "VN",
+        "supplier": "Viet Tien Garment",
+        "supplierCountry": "VN",
+        "buyerCurrency": "GBP",
+        "assumedRate": 0.000031,
+        "destination": "Felixstowe (GBFXT)"
+      },
+      "ms": 23498,
+      "result": {
+        "currency": "GBP",
+        "fxRate": 0.00003,
+        "fxSpread": 0,
+        "goods": 7650,
+        "freight": 2400,
+        "duty": 1206,
+        "dutyRate": 0.12,
+        "dutyMarket": "UK",
+        "delayDays": 0,
+        "delayCost": 0,
+        "total": 11256,
+        "perUnit": 3.75,
+        "margin": 62.4,
+        "decision": "ORDER WITH CONDITIONS",
+        "flags": [
+          {
+            "level": "warn",
+            "text": "The rate you planned with (0.000031) is -3.2% off today's (0.00003)."
+          }
+        ],
+        "conditions": [
+          "VN origin can pay 0.00 % instead of 12.00 % under the UK's trade agreement, saving about GBP 1206, but only with valid proof of origin from the supplier. Ask for it before you order."
+        ],
+        "withoutTelegraph": {
+          "total": 10305,
+          "perUnit": 3.44,
+          "margin": 65.6,
+          "decision": "ORDER"
+        },
+        "difference": {
+          "perUnit": 0.32,
+          "total": 951
+        }
+      },
+      "evidence": {
+        "fx": {
+          "telegraph": [
+            {
+              "miner": "PREFLIGHT",
+              "rate": null,
+              "answered": null,
+              "rejected": null,
+              "receipt": null
+            },
+            {
+              "miner": "FinWire",
+              "rate": null,
+              "answered": null,
+              "rejected": null,
+              "receipt": null
+            }
+          ],
+          "independent": {
+            "source": "open.er-api.com",
+            "rate": 0.00003,
+            "asOf": "Wed, 02 Dec 2026 00:02:32 +0000"
+          },
+          "agreement": []
+        },
+        "port": {
+          "error": "8818818 is the YAML id of miner quay-ais, not a miner id: a miner's id is its on-chain registration id. Use 6230"
+        },
+        "duty": {
+          "source": "UK Online Trade Tariff (HMRC)",
+          "market": "UK",
+          "commodity": "6109100090",
+          "description": "Other",
+          "general": "12.00 %",
+          "rate": 0.12,
+          "preferential": {
+            "origin": "VN",
+            "general": "0.00 %",
+            "rate": 0
+          }
+        },
+        "supplier": {
+          "verdict": {
+            "ok": true,
+            "company": null,
+            "sanctionsClear": true,
+            "ofacChecked": true,
+            "flags": [
+              {
+                "level": "warn",
+                "code": "REGISTRY_NO_RECORD",
+                "text": "No registry record returned for the supplier."
+              }
+            ]
+          },
+          "ofac": false
+        }
+      },
+      "telegraph": {
+        "purchases": 2,
+        "costUsdc": 0.02,
+        "receipts": [
+          {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0xb4186ef3f9b4383826aed60d7426651a853a86041e669f2b0abf7d1eeb368fa0",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "miner": "ChainSight — Universal Intelligence & Data Oracle",
+            "receipt": "0x96135dea45542de13643a9794cdb732335dc4173b53e5502c52e67e296a1e3c5",
+            "priceUsdc": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "case": "E. Cotton T-shirts, Vietnam to Rotterdam (EU)",
+      "at": "2026-12-02T10:22:49.177Z",
+      "input": {
+        "quantity": 3000,
+        "unitPrice": 85000,
+        "quoteCurrency": "VND",
+        "freight": 2400,
+        "salePrice": 9.99,
+        "targetMargin": 0.35,
+        "hs": "6109.10",
+        "originCountry": "VN",
+        "supplier": "Viet Tien Garment",
+        "supplierCountry": "VN",
+        "buyerCurrency": "EUR",
+        "assumedRate": 0.000035,
+        "destination": "Rotterdam (NLRTM)"
+      },
+      "ms": 17571,
+      "result": {
+        "currency": "EUR",
+        "fxRate": 0.000035,
+        "fxSpread": 0,
+        "goods": 8925,
+        "freight": 2400,
+        "duty": 1359,
+        "dutyRate": 0.12,
+        "dutyMarket": "EU",
+        "delayDays": 0,
+        "delayCost": 0,
+        "total": 12684,
+        "perUnit": 4.23,
+        "margin": 57.7,
+        "decision": "ORDER WITH CONDITIONS",
+        "flags": [],
+        "conditions": [
+          "VN origin can pay 0.00 % instead of 12.00 % under the EU's trade agreement, saving about EUR 1359, but only with valid proof of origin from the supplier. Ask for it before you order."
+        ],
+        "withoutTelegraph": {
+          "total": 11325,
+          "perUnit": 3.78,
+          "margin": 62.2,
+          "decision": "ORDER"
+        },
+        "difference": {
+          "perUnit": 0.45,
+          "total": 1359
+        }
+      },
+      "evidence": {
+        "fx": {
+          "telegraph": [
+            {
+              "miner": "PREFLIGHT",
+              "rate": null,
+              "answered": null,
+              "rejected": null,
+              "receipt": null
+            },
+            {
+              "miner": "FinWire",
+              "rate": null,
+              "answered": null,
+              "rejected": null,
+              "receipt": null
+            }
+          ],
+          "independent": {
+            "source": "open.er-api.com",
+            "rate": 0.000035,
+            "asOf": "Wed, 02 Dec 2026 00:02:32 +0000"
+          },
+          "agreement": []
+        },
+        "port": {
+          "error": "8818818 is the YAML id of miner quay-ais, not a miner id: a miner's id is its on-chain registration id. Use 6230"
+        },
+        "duty": {
+          "source": "EU Common Customs Tariff (via UK Online Trade Tariff, XI service)",
+          "market": "EU",
+          "commodity": "6109100090",
+          "description": "Other",
+          "general": "12.00 %",
+          "rate": 0.12,
+          "preferential": {
+            "origin": "VN",
+            "general": "0.00 %",
+            "rate": 0
+          }
+        },
+        "supplier": {
+          "verdict": {
+            "ok": true,
+            "company": null,
+            "sanctionsClear": true,
+            "ofacChecked": true,
+            "flags": [
+              {
+                "level": "warn",
+                "code": "REGISTRY_NO_RECORD",
+                "text": "No registry record returned for the supplier."
+              }
+            ]
+          },
+          "ofac": false
+        }
+      },
+      "telegraph": {
+        "purchases": 2,
+        "costUsdc": 0.02,
+        "receipts": [
+          {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "miner": "PREFLIGHT Infrastructure Signals",
+            "receipt": "0x1d74c77f87af676391ca81c26dcbf9b339f9c337edd9bba6979876746b464d61",
+            "priceUsdc": 0.01
+          },
+          {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "miner": "ChainSight — Universal Intelligence & Data Oracle",
+            "receipt": "0xf1429a7b563a474a1543472b2e21cb39fa886f7ddb6b3fe6e647e241f6a3c6db",
+            "priceUsdc": 0.01
+          }
+        ]
+      }
+    }
+  ],
+  "fxMinerSurvey": {
+    "pair": "CNY->USD",
+    "independent": {
       "source": "open.er-api.com",
       "rate": 0.150062,
       "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
-     },
-     "agreement": [
+    },
+    "miners": [
       {
-       "miner": "PREFLIGHT",
-       "diffPct": 0.17
+        "minerId": "20260828",
+        "miner": "PREFLIGHT Infrastructure Signals",
+        "answeredFor1000": 150.3201236,
+        "rate": 0.1503201236,
+        "offPct": 0.17,
+        "usable": true,
+        "receipt": "0x158d750ed684b6c0906858ac46d95957cafe01d97f9a6c02a514d75034af7dbc",
+        "error": null
       },
       {
-       "miner": "FinWire",
-       "diffPct": 0.17
+        "minerId": "7321",
+        "miner": "FinWire Currency Exchange",
+        "answeredFor1000": 150.32012363395518,
+        "rate": 0.15032012363395517,
+        "offPct": 0.17,
+        "usable": true,
+        "receipt": "0x23b06afd722c71cdeeea060da7e3a5b29d72295dff7362b9c183095c853487b2",
+        "error": null
+      },
+      {
+        "minerId": "4433",
+        "miner": "LiveCert — Sourced Answers for Agents",
+        "answeredFor1000": 150.32012363395518,
+        "rate": 0.15032012363395517,
+        "offPct": 0.17,
+        "usable": true,
+        "receipt": "0xfd006ffab9c9a07a0f3157eb122b07293a76ab8ef85c09dc970af590d766969b",
+        "error": null
+      },
+      {
+        "minerId": "50004",
+        "miner": "Open ER-API USD",
+        "answeredFor1000": 1,
+        "rate": 0.001,
+        "offPct": -99.33,
+        "usable": false,
+        "receipt": "0xe0bf69722faed0e07c2febf60becbe8e542209b2466c1165d0eb40d1368ad989",
+        "error": null
+      },
+      {
+        "minerId": "20260827",
+        "miner": "FX Rate Mirror",
+        "answeredFor1000": 1359.91,
+        "rate": 1.3599100000000002,
+        "offPct": 806.23,
+        "usable": false,
+        "receipt": "0xd8be7dcc924edfbb8eeca9f0f3e797d77acae6b006db15be3795b91f753b180f",
+        "error": null
+      },
+      {
+        "minerId": "50003",
+        "miner": "Frankfurter Currencies",
+        "answeredFor1000": null,
+        "rate": null,
+        "offPct": null,
+        "usable": false,
+        "receipt": "0x5c4f72c5d6825e0962d49540dbf9329c84425ff7b6cb7c3621d47aefc8a4e0bc",
+        "error": null
       }
-     ]
-    },
-    "port": {
-     "miner": "Quay",
-     "port": "Los Angeles",
-     "vessels_waiting": 13,
-     "wait_hours": 23.7,
-     "congestion_level": "moderate",
-     "as_of": "2026-11-30T18:53:06.059Z",
-     "receipt": "0x4f056ec479d5b8f1968e5f2ad8c711ab2a8a69d43e5e5ceb9c264b7c46ba757f"
-    },
-    "duty": {
-     "source": "USITC Harmonized Tariff Schedule",
-     "hts": "8518.30.20.00",
-     "description": "Other",
-     "general": "Free",
-     "rate": 0
-    },
-    "supplier": {
-     "verdict": {
-      "ok": true,
-      "company": null,
-      "sanctionsClear": true,
-      "ofacChecked": true,
-      "flags": [
-       {
-        "level": "warn",
-        "code": "REGISTRY_NO_RECORD",
-        "text": "No registry record returned for the supplier."
-       }
-      ]
-     },
-     "ofac": false
-    }
-   },
-   "telegraph": {
-    "purchases": 5,
-    "costUsdc": 0.05,
-    "receipts": [
-     {
-      "intent": "CURRENCY_EXCHANGE_CONVERT",
-      "miner": "PREFLIGHT Infrastructure Signals",
-      "receipt": "0xb424cc17394c8fd95471e80cb1b6fdb378b72147a454d552f3d7158f88b96c74",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "CURRENCY_EXCHANGE_CONVERT",
-      "miner": "FinWire Currency Exchange",
-      "receipt": "0x5c0a5d96b3f21c3efd51d0c12c3a08ed0e84b607155db29833e4250c151e797c",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "LIVE_PORT_CONGESTION_GENERAL",
-      "miner": "Quay",
-      "receipt": "0x4f056ec479d5b8f1968e5f2ad8c711ab2a8a69d43e5e5ceb9c264b7c46ba757f",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
-      "miner": "PREFLIGHT Infrastructure Signals",
-      "receipt": "0x02e28d1febbad70bb6451b203335513c315fbad6e34aab96a489aa75c4212df1",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
-      "receipt": "0x41c3b6e17e7afcb9876d116d5cf1339aff6b1924f5e419b7a90dbd7fb58be589",
-      "priceUsdc": 0.01
-     }
     ]
-   }
-  },
-  {
-   "case": "B. Fuel oil from a sanctioned supplier, Russia to Rotterdam",
-   "at": "2026-11-30T18:53:18.170Z",
-   "input": {
-    "quantity": 500,
-    "unitPrice": 520,
-    "quoteCurrency": "USD",
-    "buyerCurrency": "EUR",
-    "freight": 9000,
-    "assumedRate": 0.92,
-    "salePrice": 640,
-    "targetMargin": 0.08,
-    "originCountry": "RU",
-    "supplier": "PJSC Rosneft Oil Company",
-    "supplierCountry": "RU",
-    "destination": "Rotterdam (NLRTM)"
-   },
-   "ms": 8866,
-   "result": {
-    "currency": "EUR",
-    "fxRate": 0.917936,
-    "fxSpread": 0,
-    "goods": 238663.48,
-    "freight": 9000,
-    "duty": null,
-    "dutyRate": null,
-    "delayDays": 1.2,
-    "delayCost": 81.14,
-    "total": 247744.63,
-    "perUnit": 495.49,
-    "margin": 22.6,
-    "decision": "DON'T ORDER",
-    "flags": [
-     {
-      "level": "block",
-      "text": "Supplier check failed: No registry record returned for the supplier. Sanctions match: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY. On the US Treasury OFAC SDN list: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY (UKRAINE-EO13662 RUSSIA-EO14024)."
-     }
-    ],
-    "conditions": [
-     "Import duty for Rotterdam is not checked here (EU TARIC / UK tariff): confirm it before ordering.",
-     "Rotterdam is congested now (52 ships waiting, about 29 h): add the delay to the delivery date you promise."
-    ],
-    "withoutTelegraph": {
-     "total": 248200,
-     "perUnit": 496.4,
-     "margin": 22.4,
-     "decision": "ORDER"
-    },
-    "difference": {
-     "perUnit": -0.91,
-     "total": -455.37
-    }
-   },
-   "evidence": {
-    "fx": {
-     "telegraph": [
-      {
-       "miner": "PREFLIGHT",
-       "rate": 0.9179364788000001,
-       "answered": 0.9179364788000001,
-       "rejected": null,
-       "receipt": "0x061b0b9c1b10e62c4fb5ac3af0e9c7e289189bd406d53bfbf99f30c33e6839ba"
-      },
-      {
-       "miner": "FinWire",
-       "rate": 0.9179364787956673,
-       "answered": 0.9179364787956673,
-       "rejected": null,
-       "receipt": "0xc427949b7fa45fab34e62c42e81a4151b17f4c80dee3c9127f79e8bf54051c6c"
-      }
-     ],
-     "independent": {
-      "source": "open.er-api.com",
-      "rate": 0.914315,
-      "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
-     },
-     "agreement": [
-      {
-       "miner": "PREFLIGHT",
-       "diffPct": 0.4
-      },
-      {
-       "miner": "FinWire",
-       "diffPct": 0.4
-      }
-     ]
-    },
-    "port": {
-     "miner": "Quay",
-     "port": "Rotterdam",
-     "vessels_waiting": 52,
-     "wait_hours": 28.7,
-     "congestion_level": "severe",
-     "as_of": "2026-11-30T18:53:16.262Z",
-     "receipt": "0x557f1e14a1b0553e5cebe64ef36b211ba0e5e5e4acd523c75ebd63329468e5f1"
-    },
-    "duty": null,
-    "supplier": {
-     "verdict": {
-      "ok": false,
-      "company": null,
-      "sanctionsClear": false,
-      "ofacChecked": true,
-      "flags": [
-       {
-        "level": "warn",
-        "code": "REGISTRY_NO_RECORD",
-        "text": "No registry record returned for the supplier."
-       },
-       {
-        "level": "block",
-        "code": "SANCTIONS_MATCH",
-        "text": "Sanctions match: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY."
-       },
-       {
-        "level": "block",
-        "code": "OFAC_SDN_MATCH",
-        "text": "On the US Treasury OFAC SDN list: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY (UKRAINE-EO13662 RUSSIA-EO14024)."
-       }
-      ]
-     },
-     "ofac": true
-    }
-   },
-   "telegraph": {
-    "purchases": 5,
-    "costUsdc": 0.05,
-    "receipts": [
-     {
-      "intent": "CURRENCY_EXCHANGE_CONVERT",
-      "miner": "PREFLIGHT Infrastructure Signals",
-      "receipt": "0x061b0b9c1b10e62c4fb5ac3af0e9c7e289189bd406d53bfbf99f30c33e6839ba",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "CURRENCY_EXCHANGE_CONVERT",
-      "miner": "FinWire Currency Exchange",
-      "receipt": "0xc427949b7fa45fab34e62c42e81a4151b17f4c80dee3c9127f79e8bf54051c6c",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "LIVE_PORT_CONGESTION_GENERAL",
-      "miner": "Quay",
-      "receipt": "0x557f1e14a1b0553e5cebe64ef36b211ba0e5e5e4acd523c75ebd63329468e5f1",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
-      "miner": "PREFLIGHT Infrastructure Signals",
-      "receipt": "0x7caf39e579acc835e78d79c755a1c373914fd5f2988088d166605528d8a1abab",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
-      "receipt": "0xcff2a71b5b5e526ae97697c37722c6c802b5847aeecaec7e778862e7c5b18d65",
-      "priceUsdc": 0.01
-     }
-    ]
-   }
-  },
-  {
-   "case": "C. Cotton T-shirts, Vietnam to Rotterdam",
-   "at": "2026-11-30T18:53:31.916Z",
-   "input": {
-    "quantity": 5000,
-    "unitPrice": 3.2,
-    "quoteCurrency": "USD",
-    "buyerCurrency": "EUR",
-    "freight": 2600,
-    "assumedRate": 0.9,
-    "salePrice": 9.5,
-    "targetMargin": 0.35,
-    "originCountry": "VN",
-    "supplier": "Viet Tien Garment Corporation",
-    "supplierCountry": "VN",
-    "destination": "Rotterdam (NLRTM)"
-   },
-   "ms": 13746,
-   "result": {
-    "currency": "EUR",
-    "fxRate": 0.917936,
-    "fxSpread": 0,
-    "goods": 14686.98,
-    "freight": 2600,
-    "duty": null,
-    "dutyRate": null,
-    "delayDays": 1.2,
-    "delayCost": 5.66,
-    "total": 17292.65,
-    "perUnit": 3.46,
-    "margin": 63.6,
-    "decision": "ORDER WITH CONDITIONS",
-    "flags": [],
-    "conditions": [
-     "Import duty for Rotterdam is not checked here (EU TARIC / UK tariff): confirm it before ordering.",
-     "Rotterdam is congested now (52 ships waiting, about 29 h): add the delay to the delivery date you promise."
-    ],
-    "withoutTelegraph": {
-     "total": 17000,
-     "perUnit": 3.4,
-     "margin": 64.2,
-     "decision": "ORDER"
-    },
-    "difference": {
-     "perUnit": 0.06,
-     "total": 292.65
-    }
-   },
-   "evidence": {
-    "fx": {
-     "telegraph": [
-      {
-       "miner": "PREFLIGHT",
-       "rate": 0.9179364788000001,
-       "answered": 0.9179364788000001,
-       "rejected": null,
-       "receipt": "0xe98b1ab7e7a35f4e4ee18bfca7310b8f42ac07fe41803dbd9038545a81ac8ccb"
-      },
-      {
-       "miner": "FinWire",
-       "rate": 0.9179364787956673,
-       "answered": 0.9179364787956673,
-       "rejected": null,
-       "receipt": "0x9ad13a72b501762881ce991aa0995742ff4027362bf9347a66fc006af095be0f"
-      }
-     ],
-     "independent": {
-      "source": "open.er-api.com",
-      "rate": 0.914315,
-      "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
-     },
-     "agreement": [
-      {
-       "miner": "PREFLIGHT",
-       "diffPct": 0.4
-      },
-      {
-       "miner": "FinWire",
-       "diffPct": 0.4
-      }
-     ]
-    },
-    "port": {
-     "miner": "Quay",
-     "port": "Rotterdam",
-     "vessels_waiting": 52,
-     "wait_hours": 28.7,
-     "congestion_level": "severe",
-     "as_of": "2026-11-30T18:53:26.130Z",
-     "receipt": "0xdea973e3edc8e653c3220d705ab8f468c352ec87dba4f4135113be4913e94bca"
-    },
-    "duty": null,
-    "supplier": {
-     "verdict": {
-      "ok": true,
-      "company": null,
-      "sanctionsClear": true,
-      "ofacChecked": true,
-      "flags": [
-       {
-        "level": "warn",
-        "code": "REGISTRY_NO_RECORD",
-        "text": "No registry record returned for the supplier."
-       }
-      ]
-     },
-     "ofac": false
-    }
-   },
-   "telegraph": {
-    "purchases": 5,
-    "costUsdc": 0.05,
-    "receipts": [
-     {
-      "intent": "CURRENCY_EXCHANGE_CONVERT",
-      "miner": "PREFLIGHT Infrastructure Signals",
-      "receipt": "0xe98b1ab7e7a35f4e4ee18bfca7310b8f42ac07fe41803dbd9038545a81ac8ccb",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "CURRENCY_EXCHANGE_CONVERT",
-      "miner": "FinWire Currency Exchange",
-      "receipt": "0x9ad13a72b501762881ce991aa0995742ff4027362bf9347a66fc006af095be0f",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "LIVE_PORT_CONGESTION_GENERAL",
-      "miner": "Quay",
-      "receipt": "0xdea973e3edc8e653c3220d705ab8f468c352ec87dba4f4135113be4913e94bca",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
-      "miner": "PREFLIGHT Infrastructure Signals",
-      "receipt": "0xde84cbf48d9bc53b0f69ec16269b0807281d837715548f6b9ab3fb36b6cf1e3f",
-      "priceUsdc": 0.01
-     },
-     {
-      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
-      "receipt": "0xa894323a791d71f4d0465637433f15f1cbc6d1dba1817184774e95e658d78fdb",
-      "priceUsdc": 0.01
-     }
-    ]
-   }
   }
- ],
- "fxMinerSurvey": {
-  "pair": "CNY->USD",
-  "independent": {
-   "source": "open.er-api.com",
-   "rate": 0.150062,
-   "asOf": "Mon, 30 Nov 2026 00:02:32 +0000"
-  },
-  "miners": [
-   {
-    "minerId": "20260828",
-    "miner": "PREFLIGHT Infrastructure Signals",
-    "answeredFor1000": 150.3201236,
-    "rate": 0.1503201236,
-    "offPct": 0.17,
-    "usable": true,
-    "receipt": "0x158d750ed684b6c0906858ac46d95957cafe01d97f9a6c02a514d75034af7dbc",
-    "error": null
-   },
-   {
-    "minerId": "7321",
-    "miner": "FinWire Currency Exchange",
-    "answeredFor1000": 150.32012363395518,
-    "rate": 0.15032012363395517,
-    "offPct": 0.17,
-    "usable": true,
-    "receipt": "0x23b06afd722c71cdeeea060da7e3a5b29d72295dff7362b9c183095c853487b2",
-    "error": null
-   },
-   {
-    "minerId": "4433",
-    "miner": "LiveCert — Sourced Answers for Agents",
-    "answeredFor1000": 150.32012363395518,
-    "rate": 0.15032012363395517,
-    "offPct": 0.17,
-    "usable": true,
-    "receipt": "0xfd006ffab9c9a07a0f3157eb122b07293a76ab8ef85c09dc970af590d766969b",
-    "error": null
-   },
-   {
-    "minerId": "50004",
-    "miner": "Open ER-API USD",
-    "answeredFor1000": 1,
-    "rate": 0.001,
-    "offPct": -99.33,
-    "usable": false,
-    "receipt": "0xe0bf69722faed0e07c2febf60becbe8e542209b2466c1165d0eb40d1368ad989",
-    "error": null
-   },
-   {
-    "minerId": "20260827",
-    "miner": "FX Rate Mirror",
-    "answeredFor1000": 1359.91,
-    "rate": 1.3599100000000002,
-    "offPct": 806.23,
-    "usable": false,
-    "receipt": "0xd8be7dcc924edfbb8eeca9f0f3e797d77acae6b006db15be3795b91f753b180f",
-    "error": null
-   },
-   {
-    "minerId": "50003",
-    "miner": "Frankfurter Currencies",
-    "answeredFor1000": null,
-    "rate": null,
-    "offPct": null,
-    "usable": false,
-    "receipt": "0x5c4f72c5d6825e0962d49540dbf9329c84425ff7b6cb7c3621d47aefc8a4e0bc",
-    "error": null
-   }
-  ]
- }
 }

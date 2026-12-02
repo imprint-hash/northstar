@@ -45,12 +45,24 @@ test("a planned rate more than 2% off today's is flagged, and the without-Telegr
   assert.ok(r.difference.total > 0);
 });
 
-test("China origin into the US flags Section 301; a non-US market flags its duty as unchecked", () => {
+test("China origin into the US flags Section 301; a market outside US/UK/EU flags its duty as unchecked", () => {
   const us = landed({ ...base, destination: LA }, { fx: fx(0.15), port: { wait_hours: 0 }, duty: { rate: 0 } });
   assert.ok(us.conditions.some((c) => /Section 301/.test(c)));
-  const eu = landed({ ...base, buyerCurrency: "EUR", destination: RTM }, { fx: fx(0.137), port: { wait_hours: 0 }, duty: null });
-  assert.equal(eu.duty, null);
-  assert.ok(eu.conditions.some((c) => /TARIC/.test(c)));
+  const sg = landed({ ...base, destination: { code: "SGSIN", names: ["Singapore"] } }, { fx: fx(0.15), port: { wait_hours: 0 }, duty: null });
+  assert.equal(sg.duty, null);
+  assert.ok(sg.conditions.some((c) => /not checked here/.test(c)));
+});
+
+test("EU and UK duty apply on the CIF value, and a cheaper trade-agreement rate is a condition, not an assumption", () => {
+  const duty = { rate: 0.12, general: "12.00 %", preferential: { origin: "VN", general: "0.00 %", rate: 0 } };
+  const eu = landed({ ...base, originCountry: "VN", destination: RTM }, { fx: fx(0.15), port: { wait_hours: 0 }, duty });
+  assert.equal(eu.dutyMarket, "EU");
+  assert.equal(eu.duty, Math.round((9000 + 1800) * 0.12 * 100) / 100);
+  assert.ok(eu.conditions.some((c) => /proof of origin/.test(c)));
+  const uk = landed({ ...base, originCountry: "VN", destination: { code: "GBFXT", names: ["Felixstowe"] } }, { fx: fx(0.15), port: { wait_hours: 0 }, duty: { rate: 0.12, general: "12.00 %" } });
+  assert.equal(uk.dutyMarket, "UK");
+  assert.ok(uk.duty > 0);
+  assert.ok(!uk.conditions.some((c) => /proof of origin/.test(c)));
 });
 
 test("same currency needs no FX and a clean, profitable order is ORDER", () => {
