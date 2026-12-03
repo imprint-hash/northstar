@@ -9,7 +9,7 @@ An importer paying an overseas supplier has two bad options today: pay up front 
 - **Live:** https://northstar.16-192-237-212.sslip.io. Press *Open a live demo deal* (Northstar picks a real cargo ship about to reach a port), or use **Create your own deal**: pick a port Quay can see, choose a cargo ship heading there right now, name your supplier and lock the payment (test USDC on devnet).
 - **Escrow program (Solana devnet):** [`AQUt6WJcig7EFaq5rJsCYZze2onSRmFitte8yzdnsKgc`](https://explorer.solana.com/address/AQUt6WJcig7EFaq5rJsCYZze2onSRmFitte8yzdnsKgc?cluster=devnet)
 - **Ship intelligence:** [Quay](https://github.com/imprint-hash/quay), our Telegraph miner (`VESSEL_TELEMETRY_VERIFY` and `LIVE_PORT_CONGESTION` from live AIS, 110 ports)
-- **Telegraph Season II:** Mission 08 Commodities, route 2 (cargo and counterparty provenance, settled). Apps & Agents track.
+- **Telegraph Season II:** Mission 08 Commodities, route 2 (cargo and counterparty provenance, settled), plus use cases #58 (Before you order) and #35 (Sell it abroad). Apps & Agents track.
 
 ## How a deal runs
 
@@ -54,6 +54,25 @@ Before a buyer commits to an order, Northstar answers: *what will this really co
 
 Cost of evidence: 5 Telegraph purchases, about $0.05 per check.
 
+## Sell it abroad (use case #35: international merchant intelligence)
+
+Once goods have a landed cost, the merchant's next questions are: *what do I sell it for in that market, what must the listing say there, and is the listing true?* On the live site under **Sell it abroad**, or `POST /api/sell-abroad`.
+
+- **Price**: never under the margin floor (landed cost, target margin and the market's VAT), otherwise just under the typical competitor. Competitor prices are asked on Telegraph (`LIVE_SHELF_PRICE`) and re-read from the store's own public product page where it allows it; figures the merchant types in are used but labelled unverified.
+- **Listing**: written by plain code from the checked facts only, so nothing is invented. For Germany, France and the Netherlands it is translated by **ByteDance Seed** (seed-2-0-lite), **bought on Telegraph from Truvian's Seed translation miner** (6267), then **translated back by a different Telegraph seller**, and every number is compared.
+- **Must-say list for that market**, from the official rules: fibre composition (UK Textile Labelling Regs 2012, EU 1007/2011, US Textile Act), the EU responsible person (GPSR 2023/988 Art. 19), UKCA/CE and WEEE take-back for electronics, FCC for the US. A listing missing one is "fix before publishing".
+- **Claim check**, plain code: every number must be in the facts; "waterproof" needs IPX7+, "organic" needs it in the spec, and "best / number one", "free shipping", eco claims and warranties are blocked unless a fact backs them. The supplier's own product text gets the same check.
+
+**Live runs** ([`docs/sell-abroad.json`](docs/sell-abroad.json), every answer with its Telegraph receipt):
+
+| Case | Landed | List at | Listing | Supplier's text, flagged |
+|---|---|---|---|---|
+| 3,000 cotton T-shirts, Vietnam → Felixstowe, sold in the UK | £3.69 (12% UK duty) | **£11.99** (floor £6.81) | ready to publish | "200 gsm" (spec says 180), "organic", "best", "free shipping", "eco-friendly" |
+| Same T-shirts → Rotterdam, sold in Germany | €4.25 (12% EU duty) | **€13.99** (floor €7.78) | German by Seed via Telegraph; back-translated by Praman Desk's seller, all numbers match; fibre and EU responsible person present | "number one seller in Europe" |
+| 1,000 wireless earbuds, China → Felixstowe, sold in the UK | £8.34 (UK duty 0%) | **£33.99** (floor £16.68) | UKCA and WEEE take-back present | "IPX7 waterproof" (spec IPX4), "50 hours" (spec 8 / 32), "best sound" |
+
+**What the network could and couldn't answer** (3 Dec): no Telegraph seller returned a competitor's shelf price. The default route answered `null`; Atlas (4961) reads Shopify catalogues but every store tried refused it (403/429/520); Shelf Truth (6213) was down. So the competitor prices in these runs are **simulated** (typed in, and labelled so in the output and on the page). Freight quotes from ChainSight came back as 4,200 and then 2,000 for the same lane with no currency, so Northstar uses the merchant's own freight figure. Translation is where the network is strong: Seed kept every figure (9,99 €, 100 %, 180 g/m², 30 °C).
+
 ## Problems met on real ships, and the fix
 
 - **Two ships called ELISE, 780 km apart.** Asking by name returned the wrong one. Deals now store the MMSI and ask by it.
@@ -65,7 +84,7 @@ Cost of evidence: 5 Telegraph purchases, about $0.05 per check.
 ## Proof
 
 - [`docs/e2e-devnet.json`](docs/e2e-devnet.json), live on devnet: open → record check → **a stranger's release refused** → verifier release (seller +120) · **refund before the deadline refused** → **release after the deadline refused** → refund (buyer +50).
-- `npm test`: 37 tests (9 on the Before-you-order landed-cost maths, incl. UK/EU duty and trade-agreement conditions), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
+- `npm test`: 47 tests (10 on Sell it abroad: number and claim checks in English and German, must-say rules, back-translation drift, pricing; 9 on the Before-you-order landed-cost maths, incl. UK/EU duty and trade-agreement conditions), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
 - Every round on the live site shows the Telegraph receipt for each answer and the Solana transaction for each on-chain record.
 
 ## Telegraph purchases
