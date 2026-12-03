@@ -83,6 +83,35 @@ curl -s "https://northstar.16-192-237-212.sslip.io/api/evidence/<hash>?raw=1" | 
 
 and compare with the hash in the deal account on Solana. Round bytes are the JSON array `[vessel Telegraph receipt, port Telegraph receipt, vessel answer, verdict code]`; a blocked supplier's bytes are the JSON of the verdict.
 
+## What it costs and what it earns
+
+**Who pays:** small importers and online sellers buying from factories in China and Vietnam. Each deal is too small for a bank's letter of credit to make sense, and too big to pay up front on trust.
+
+**What it costs Northstar to run (measured, not estimated):**
+
+| Job | Telegraph answers bought | Cost per job |
+|---|---|---|
+| Settle one shipment (supplier check + a ship round every 10 min until it docks) | 13–30 rounds on the 4 released deals | **$0.26–$0.65** per deal (deals of 2,500–7,200 test USDC) |
+| Before you order (FX ×2, port, registry, sanctions) | 5 | **about $0.05** |
+| Sell it abroad (the above, plus shelf-price asks, Seed translation, back-translation) | 7 | **about $0.05** (Truvian's Seed translation is free to call) |
+
+Solana fees on devnet are a few thousandths of a cent per record.
+
+**How it would charge:**
+- **Escrow:** 0.25% of the deal, minimum $10. On a $5,000 order that's $12.50 against under $1 of evidence. A bank letter of credit typically costs around 1% plus fixed fees and weeks of paperwork.
+- **Before you order:** $2 per check.
+- **Sell it abroad:** $5 per product per market.
+
+The cost of evidence is under 5% of each price, so the margin holds even at ten times today's Telegraph prices.
+
+**What the live runs caught** (from [`docs/before-you-order.json`](docs/before-you-order.json) and [`docs/sell-abroad.json`](docs/sell-abroad.json)):
+- **$622 on one earbud order:** the buyer's planned CNY rate was 7.4% off today's.
+- **£1,206 and €1,359 of import duty** a quote-only plan left out on 3,000 T-shirts (12% UK and EU duty), plus the proof-of-origin step that could make it 0%.
+- **An order blocked:** the supplier was on the sanctions list (two sources agreed).
+- **A listing that would have broken UK consumer law:** the supplier's "IPX7 waterproof, 50 hours" for IPX4 earbuds with 8 h (32 h with case) battery.
+
+**What's not proven yet:** no paying customer; settlement runs on Solana devnet with test USDC; competitor prices in the Sell-it-abroad runs are simulated. Takar (Bangdrop's Trade Assurance demo) uses Quay as one of its two AIS sources.
+
 ## Problems met on real ships, and the fix
 
 - **Two ships called ELISE, 780 km apart.** Asking by name returned the wrong one. Deals now store the MMSI and ask by it.
