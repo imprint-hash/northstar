@@ -304,3 +304,54 @@ load(); setInterval(load, 20000);
     $o("oSubmit").disabled = false;
   });
 })();
+
+
+// ---- Sell it abroad (#35) ----
+(() => {
+  const out = document.getElementById("sellOut"); if (!out) return;
+  const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const m = (n, c) => (n == null ? "—" : `${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${c}`);
+  let examples = [];
+  function card(r, title) {
+    const c = r.landed.currency, ok = r.verdict === "READY TO PUBLISH";
+    const L = r.listing;
+    const comps = r.competitors.map((x) => `<li>${e(x.name)}: <b>${x.price == null ? "no price" : m(x.price, x.currency || c)}</b> <span class="muted">${e(x.verified ? "verified" : (x.note || (x.error ? "Telegraph: " + x.error.replace(/\s+/g, " ").slice(0, 90) : "")))}</span></li>`).join("");
+    const back = r.backTranslation?.text ? `<p class="ord-cmp"><b>Back-translated by ${e(r.backTranslation.miner)}:</b> ${e(r.backTranslation.text.split("\n")[0])} …</p>` : "";
+    const sup = r.supplierText ? `<p class="ord-cmp"><b>Supplier's text:</b> "${e(r.supplierText.text)}"</p>${r.supplierText.issues.length ? `<ul class="ord-list">${r.supplierText.issues.map((i) => `<li>✗ ${e(i.text.replace("The listing", "It"))}</li>`).join("")}</ul>` : "<p class=\"ord-cmp\">Nothing to fix.</p>"}` : "";
+    return `<article class="ord-card">
+      <div class="ord-head"><h3>${e(title)}</h3><span class="ord-dec ${ok ? "ok" : "cond"}">${e(r.verdict)}</span></div>
+      <div class="ord-grid">
+        <div><span>Landed cost per unit</span><b>${m(r.landed.perUnit, c)}</b></div>
+        <div><span>List at (VAT incl.)</span><b>${m(r.price.price, c)}</b></div>
+        <div><span>Never below</span><b>${m(r.price.floor, c)}</b></div>
+        <div><span>Margin at that price</span><b>${r.price.marginAtPrice}%</b></div>
+        <div><span>Market · language</span><b>${e(r.market)} · ${e(r.language)}</b></div>
+      </div>
+      <p class="ord-cmp">Priced from ${e(r.price.basedOn)}${r.price.competitorMedian != null ? `, median ${m(r.price.competitorMedian, c)}` : ""}.</p>
+      <ul class="ord-list">${comps}</ul>
+      <div class="listing"><p class="l-title">${e(L.title)}</p><ul>${(L.bullets || []).map((b) => `<li>${e(b)}</li>`).join("")}</ul><p>${e(L.description)}</p><p class="muted small">${e(L.compliance)}</p></div>
+      ${r.seed ? `<p class="ord-cmp"><b>Translated by ByteDance Seed</b> via Telegraph (${e(r.seed.miner)}${r.seed.receipt ? `, receipt ${e(r.seed.receipt.slice(0, 12))}…` : ""}).</p>` : ""}
+      ${back}
+      <p class="ord-cmp"><b>Must show in ${e(r.market)}:</b> ${r.requirements.mustSay.map((x) => `${e(x.text)} <span class="muted">(${e(x.src)})</span>`).join(" · ") || "—"}</p>
+      ${r.issues.length ? `<ul class="ord-list">${r.issues.map((i) => `<li>⚠ ${e(i.text)}</li>`).join("")}</ul>` : `<p class="ord-cmp">✓ Every number and claim in the listing matches the facts${r.backTranslation ? ", and survived the independent back-translation" : ""}.</p>`}
+      ${sup}
+      <p class="ord-rec">${r.telegraph.purchases} Telegraph purchases, ${r.telegraph.costUsdc} USDC · receipts: ${r.telegraph.receipts.map((x) => e(String(x.receipt).slice(0, 10)) + "…").join(" ")}</p>
+    </article>`;
+  }
+  fetch("/api/sell-abroad/examples").then((r) => r.json()).then((d) => {
+    if (!d.runs) return; examples = d.runs;
+    out.innerHTML = `<p class="muted small">Saved live runs (${new Date(d.at).toLocaleString()}). ${e(d.note)}</p>` + d.runs.filter((r) => !r.error).map((r) => card(r, r.label)).join("");
+  }).catch(() => {});
+  document.getElementById("sRun").addEventListener("click", async (ev) => {
+    const ex = examples.find((r) => r.request?.market === "DE") || examples[0]; const note = document.getElementById("sNote");
+    if (!ex?.request) return (note.textContent = "No example loaded yet.");
+    ev.target.disabled = true; note.textContent = "Buying answers from Telegraph (FX, port, supplier, Seed translation, back-translation)…";
+    try {
+      const r = await fetch("/api/sell-abroad", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(ex.request) });
+      const d = await r.json();
+      if (!r.ok) note.textContent = d.error || "Something went wrong.";
+      else { note.textContent = `Done in ${(d.ms / 1000).toFixed(0)} s.`; out.insertAdjacentHTML("afterbegin", card(d, "Live run, just now")); }
+    } catch { note.textContent = "Could not reach Northstar."; }
+    ev.target.disabled = false;
+  });
+})();

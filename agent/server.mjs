@@ -129,6 +129,7 @@ async function runTick() {
 // "Before you order" (#58): each live check buys ~5 Telegraph answers (~$0.05), so it is capped:
 // 3 per visitor and 12 in total per hour. Past that, the page shows the saved live runs instead.
 import { beforeYouOrder } from "./landed.mjs";
+import { sellAbroad } from "./listing.mjs";
 const byoHits = new Map(); let byoHour = [];
 function byoAllowed(req) {
   const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",")[0].trim(), now = Date.now();
@@ -164,6 +165,23 @@ http.createServer(async (req, res) => {
         supplier: String(b.supplier || "").slice(0, 80) || null, supplierCountry: String(b.supplierCountry || b.originCountry || "").slice(0, 40), destination: String(b.destination || "").slice(0, 40) };
       if (!input.quantity || !input.unitPrice || !input.destination) return send(res, 400, { error: "Quantity, unit price and destination port are required." });
       try { return send(res, 200, await beforeYouOrder(input)); } catch (e) { return send(res, 400, { error: e.message }); }
+    }
+    if (u.pathname === "/api/sell-abroad/examples") { try { return send(res, 200, JSON.parse(fs.readFileSync(path.join(path.dirname(WEB), "docs", "sell-abroad.json"), "utf8"))); } catch { return send(res, 404, { error: "no saved runs" }); } }
+    if (u.pathname === "/api/sell-abroad" && req.method === "POST") {
+      let raw = ""; for await (const c of req) { raw += c; if (raw.length > 6000) break; }
+      let b = {}; try { b = JSON.parse(raw || "{}"); } catch {}
+      if (!byoAllowed(req)) return send(res, 429, { error: "Live checks are capped (each one buys real Telegraph answers and a Seed model call). Showing the saved live runs instead." });
+      const s = (v, n) => String(v ?? "").slice(0, n);
+      const specs = {}; for (const [k, v] of Object.entries(b.product?.specs || {}).slice(0, 12)) specs[s(k, 40)] = s(v, 120);
+      const o = b.order || {};
+      const input = { market: s(b.market, 2).toUpperCase(), targetMargin: num(b.targetMargin, 0, 0.9) ?? 0.3,
+        product: { name: s(b.product?.name, 120), madeIn: s(b.product?.madeIn, 40), seller: s(b.product?.seller, 160) || null, specs },
+        order: { quantity: num(o.quantity, 1, 1e7), unitPrice: num(o.unitPrice, 0.0001, 1e9), quoteCurrency: s(o.quoteCurrency || "USD", 3).toUpperCase(), buyerCurrency: s(o.buyerCurrency || "USD", 3).toUpperCase(),
+          freight: num(o.freight, 0, 1e8) || 0, hs: s(o.hs, 14), originCountry: s(o.originCountry, 40), supplier: s(o.supplier, 80) || null, supplierCountry: s(o.supplierCountry || o.originCountry, 40), destination: s(o.destination, 40) },
+        competitors: (Array.isArray(b.competitors) ? b.competitors : []).slice(0, 5).map((c) => ({ name: s(c.name, 80), price: num(c.price, 0, 1e6), currency: s(c.currency, 3), url: /^https:\/\//.test(c.url || "") ? s(c.url, 200) : null })),
+        storeChecks: (Array.isArray(b.storeChecks) ? b.storeChecks : []).slice(0, 3).map((x) => ({ product: s(x.product, 80), store: s(x.store, 60) })) };
+      if (!input.product.name || !input.order.quantity || !input.order.unitPrice || !input.order.destination) return send(res, 400, { error: "Product name, quantity, unit price and destination port are required." });
+      try { return send(res, 200, await sellAbroad(input)); } catch (e) { return send(res, 400, { error: e.message }); }
     }
     if (u.pathname === "/api/chain-deal") return send(res, 200, await readDeal(u.searchParams.get("address")));
     if (u.pathname === "/api/demo" && req.method === "POST") {

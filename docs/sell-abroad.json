@@ -1,0 +1,749 @@
+{
+ "note": "Live runs of Sell it abroad (#35). SIMULATED: the competitor prices marked simulated (typed in, because the stores refused automated reads and no Telegraph seller returned a price; see competitors[].error) and the supplier product texts (typical supplier copy, written for the example). LIVE: every Telegraph answer with its receipt (FX, port congestion, supplier screen, shelf-price asks, the ByteDance Seed translation from Truvian's miner, the independent back-translation), official duty rates, and the plain-code check.",
+ "at": "2026-12-03T21:56:47.363Z",
+ "runs": [
+  {
+   "label": "3,000 cotton T-shirts from Vietnam, sold in the UK",
+   "simulatedCompetitorPrices": true,
+   "request": {
+    "market": "UK",
+    "product": {
+     "name": "Men's crew neck T-shirt",
+     "madeIn": "Vietnam",
+     "specs": {
+      "material": "100% cotton",
+      "fabric_weight": "180 gsm",
+      "fit": "regular",
+      "sizes": "S, M, L, XL, XXL",
+      "colours": "white, black, navy",
+      "care": "machine wash at 30 °C"
+     },
+     "seller": "Northstar Demo Ltd, 1 Example Street, London EC1A 1AA"
+    },
+    "order": {
+     "quantity": 3000,
+     "unitPrice": 85000,
+     "quoteCurrency": "VND",
+     "freight": 2400,
+     "targetMargin": 0.35,
+     "hs": "6109.10",
+     "originCountry": "VN",
+     "supplier": "Viet Tien Garment",
+     "supplierCountry": "VN",
+     "buyerCurrency": "GBP",
+     "destination": "Felixstowe"
+    },
+    "targetMargin": 0.35,
+    "supplierText": "Best quality organic cotton T-shirt, eco-friendly, 200 gsm premium fabric, free shipping worldwide.",
+    "storeChecks": [
+     {
+      "product": "t-shirt",
+      "store": "uk.gymshark.com"
+     },
+     {
+      "product": "organic cotton tee",
+      "store": "wearpact.com"
+     }
+    ],
+    "competitors": [
+     {
+      "name": "Plain cotton crew tee (UK high street)",
+      "price": 12,
+      "currency": "GBP",
+      "simulated": true
+     },
+     {
+      "name": "Basic tee 2-pack price per tee (UK marketplace)",
+      "price": 9.5,
+      "currency": "GBP",
+      "simulated": true
+     },
+     {
+      "name": "Heavyweight cotton tee (UK brand)",
+      "price": 18,
+      "currency": "GBP",
+      "simulated": true
+     }
+    ]
+   },
+   "at": "2026-12-03T21:55:41.402Z",
+   "ms": 13881,
+   "market": "United Kingdom",
+   "language": "en-GB",
+   "product": {
+    "name": "Men's crew neck T-shirt",
+    "madeIn": "Vietnam",
+    "specs": {
+     "material": "100% cotton",
+     "fabric_weight": "180 gsm",
+     "fit": "regular",
+     "sizes": "S, M, L, XL, XXL",
+     "colours": "white, black, navy",
+     "care": "machine wash at 30 °C"
+    },
+    "seller": "Northstar Demo Ltd, 1 Example Street, London EC1A 1AA"
+   },
+   "landed": {
+    "perUnit": 3.69,
+    "currency": "GBP",
+    "duty": 1186.85,
+    "dutyRate": 0.12,
+    "delayDays": 0.8,
+    "decision": "ORDER WITH CONDITIONS",
+    "conditions": [
+     "VN origin can pay 0.00 % instead of 12.00 % under the UK's trade agreement, saving about GBP 1186.85, but only with valid proof of origin from the supplier. Ask for it before you order."
+    ]
+   },
+   "competitors": [
+    {
+     "name": "t-shirt @ uk.gymshark.com",
+     "price": null,
+     "currency": null,
+     "verified": false,
+     "source": "Telegraph LIVE_SHELF_PRICE (4961)",
+     "receipt": null,
+     "error": "upstream error 422: {\n  \"error\": \"store_unavailable\",\n  \"detail\": \"store uk.gymshark.com did not return a products feed (403)\"\n}"
+    },
+    {
+     "name": "organic cotton tee @ wearpact.com",
+     "price": null,
+     "currency": null,
+     "verified": false,
+     "source": "Telegraph LIVE_SHELF_PRICE (4961)",
+     "receipt": null,
+     "error": "upstream error 422: {\n  \"error\": \"store_unavailable\",\n  \"detail\": \"store wearpact.com did not return a products feed (200)\"\n}"
+    },
+    {
+     "name": "Plain cotton crew tee (UK high street)",
+     "price": 12,
+     "currency": "GBP",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    },
+    {
+     "name": "Basic tee 2-pack price per tee (UK marketplace)",
+     "price": 9.5,
+     "currency": "GBP",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    },
+    {
+     "name": "Heavyweight cotton tee (UK brand)",
+     "price": 18,
+     "currency": "GBP",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    }
+   ],
+   "price": {
+    "price": 11.99,
+    "floor": 6.81,
+    "vatRate": 0.2,
+    "competitorMedian": 12,
+    "basedOn": "competitor prices the merchant entered (unverified)",
+    "marginAtPrice": 63.1,
+    "belowFloor": false
+   },
+   "requirements": {
+    "mustSay": [
+     {
+      "text": "Fibre composition in full (e.g. 100% cotton)",
+      "src": "Textile Products (Labelling and Fibre Names) Regulations 2012"
+     }
+    ],
+    "before": [
+     {
+      "text": "Fibre label sewn into the garment",
+      "src": "https://www.gov.uk/guidance/textile-labelling"
+     }
+    ]
+   },
+   "english": {
+    "title": "Men's crew neck T-shirt, 100% cotton, Fabric weight 180 gsm",
+    "bullets": [
+     "Material: 100% cotton",
+     "Fabric weight: 180 gsm",
+     "Fit: regular",
+     "Sizes: S, M, L, XL, XXL",
+     "Colours: white, black, navy",
+     "Care: machine wash at 30 °C"
+    ],
+    "description": "Men's crew neck T-shirt, made in Vietnam. Material: 100% cotton. Fabric weight: 180 gsm. Fit: regular.",
+    "compliance": "Fibre composition: 100% cotton. Made in Vietnam. Seller: Northstar Demo Ltd, 1 Example Street, London EC1A 1AA",
+    "price": 11.99,
+    "priceText": "£11.99",
+    "language": "en"
+   },
+   "listing": {
+    "title": "Men's crew neck T-shirt, 100% cotton, Fabric weight 180 gsm",
+    "bullets": [
+     "Material: 100% cotton",
+     "Fabric weight: 180 gsm",
+     "Fit: regular",
+     "Sizes: S, M, L, XL, XXL",
+     "Colours: white, black, navy",
+     "Care: machine wash at 30 °C"
+    ],
+    "description": "Men's crew neck T-shirt, made in Vietnam. Material: 100% cotton. Fabric weight: 180 gsm. Fit: regular.",
+    "compliance": "Fibre composition: 100% cotton. Made in Vietnam. Seller: Northstar Demo Ltd, 1 Example Street, London EC1A 1AA",
+    "price": 11.99,
+    "priceText": "£11.99",
+    "language": "en"
+   },
+   "verdict": "READY TO PUBLISH",
+   "issues": [],
+   "backTranslation": null,
+   "supplierText": {
+    "text": "Best quality organic cotton T-shirt, eco-friendly, 200 gsm premium fabric, free shipping worldwide.",
+    "ok": false,
+    "issues": [
+     {
+      "kind": "number",
+      "text": "The listing says 200, which isn't in the facts."
+     },
+     {
+      "kind": "claim",
+      "text": "The listing claims organic, but the spec doesn't say so."
+     },
+     {
+      "kind": "claim",
+      "text": "The listing makes an unprovable 'best / number one' claim."
+     },
+     {
+      "kind": "claim",
+      "text": "The listing promises free shipping, which the merchant didn't offer."
+     },
+     {
+      "kind": "claim",
+      "text": "The listing makes an environmental claim the facts don't support."
+     }
+    ]
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x346e411c728099614ba1578edce972919dc051296083d8430c94c42a9363e189",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0x0871bd6184692bbb973bd0cfdc85190d3e7954cda7ca16d27c675da403da8400",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x638472e41b30257a65a2f78e20934c490ae352b82175e187a1d851535886012c",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0xb13abf48fd11efd1f8284c927f6f2a44fef983bb4c33d30541ca2d9ef6b601a1",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x90e0ab5b38ae3647da6d799817a92e5588fb71ee3fed4a0c810967f4ff141e79",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "seed": null
+  },
+  {
+   "label": "The same T-shirts landed at Rotterdam, sold in Germany (German listing, back-translated on Telegraph)",
+   "simulatedCompetitorPrices": true,
+   "request": {
+    "market": "DE",
+    "product": {
+     "name": "Men's crew neck T-shirt",
+     "madeIn": "Vietnam",
+     "specs": {
+      "material": "100% cotton",
+      "fabric_weight": "180 gsm",
+      "fit": "regular",
+      "sizes": "S, M, L, XL, XXL",
+      "colours": "white, black, navy",
+      "care": "machine wash at 30 °C"
+     },
+     "seller": "Northstar Demo GmbH, Beispielstraße 1, 10115 Berlin"
+    },
+    "order": {
+     "quantity": 3000,
+     "unitPrice": 85000,
+     "quoteCurrency": "VND",
+     "freight": 2400,
+     "targetMargin": 0.35,
+     "hs": "6109.10",
+     "originCountry": "VN",
+     "supplier": "Viet Tien Garment",
+     "supplierCountry": "VN",
+     "buyerCurrency": "EUR",
+     "destination": "Rotterdam"
+    },
+    "targetMargin": 0.35,
+    "supplierText": "Premium T-shirt, 100% cotton, 180 gsm, number one seller in Europe.",
+    "storeChecks": [],
+    "competitors": [
+     {
+      "name": "Basic Baumwoll-T-Shirt (DE marketplace)",
+      "price": 12.99,
+      "currency": "EUR",
+      "simulated": true
+     },
+     {
+      "name": "Rundhals-T-Shirt (DE high street)",
+      "price": 14.99,
+      "currency": "EUR",
+      "simulated": true
+     },
+     {
+      "name": "Schweres Baumwoll-Shirt (DE brand)",
+      "price": 24.95,
+      "currency": "EUR",
+      "simulated": true
+     }
+    ]
+   },
+   "at": "2026-12-03T21:56:36.604Z",
+   "ms": 55201,
+   "market": "Germany",
+   "language": "de-DE",
+   "product": {
+    "name": "Men's crew neck T-shirt",
+    "madeIn": "Vietnam",
+    "specs": {
+     "material": "100% cotton",
+     "fabric_weight": "180 gsm",
+     "fit": "regular",
+     "sizes": "S, M, L, XL, XXL",
+     "colours": "white, black, navy",
+     "care": "machine wash at 30 °C"
+    },
+    "seller": "Northstar Demo GmbH, Beispielstraße 1, 10115 Berlin"
+   },
+   "landed": {
+    "perUnit": 4.25,
+    "currency": "EUR",
+    "duty": 1365.75,
+    "dutyRate": 0.12,
+    "delayDays": 1,
+    "decision": "ORDER WITH CONDITIONS",
+    "conditions": [
+     "VN origin can pay 0.00 % instead of 12.00 % under the EU's trade agreement, saving about EUR 1365.75, but only with valid proof of origin from the supplier. Ask for it before you order.",
+     "Rotterdam is congested now (56 ships waiting, about 25 h): add the delay to the delivery date you promise."
+    ]
+   },
+   "competitors": [
+    {
+     "name": "Basic Baumwoll-T-Shirt (DE marketplace)",
+     "price": 12.99,
+     "currency": "EUR",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    },
+    {
+     "name": "Rundhals-T-Shirt (DE high street)",
+     "price": 14.99,
+     "currency": "EUR",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    },
+    {
+     "name": "Schweres Baumwoll-Shirt (DE brand)",
+     "price": 24.95,
+     "currency": "EUR",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    }
+   ],
+   "price": {
+    "price": 13.99,
+    "floor": 7.78,
+    "vatRate": 0.19,
+    "competitorMedian": 14.99,
+    "basedOn": "competitor prices the merchant entered (unverified)",
+    "marginAtPrice": 63.8,
+    "belowFloor": false
+   },
+   "requirements": {
+    "mustSay": [
+     {
+      "text": "Fibre composition in the buyer's language (e.g. 100 % Baumwolle)",
+      "src": "Regulation (EU) No 1007/2011"
+     },
+     {
+      "text": "Manufacturer or EU responsible person, name and postal address",
+      "src": "Regulation (EU) 2023/988 (GPSR), Art. 19"
+     }
+    ],
+    "before": [
+     {
+      "text": "An EU-based responsible person for the product",
+      "src": "https://eur-lex.europa.eu/eli/reg/2023/988/oj"
+     }
+    ]
+   },
+   "english": {
+    "title": "Men's crew neck T-shirt, 100% cotton, Fabric weight 180 gsm",
+    "bullets": [
+     "Material: 100% cotton",
+     "Fabric weight: 180 gsm",
+     "Fit: regular",
+     "Sizes: S, M, L, XL, XXL",
+     "Colours: white, black, navy",
+     "Care: machine wash at 30 °C"
+    ],
+    "description": "Men's crew neck T-shirt, made in Vietnam. Material: 100% cotton. Fabric weight: 180 gsm. Fit: regular.",
+    "compliance": "Fibre composition: 100% cotton. Made in Vietnam. Manufacturer / EU responsible person: Northstar Demo GmbH, Beispielstraße 1, 10115 Berlin",
+    "price": 13.99,
+    "priceText": "13.99 €",
+    "language": "en"
+   },
+   "listing": {
+    "title": "Herren-T-Shirt mit Rundhalsausschnitt, 100 % Baumwolle, Stoffgewicht 180 g/m²",
+    "bullets": [
+     "Material: 100 % Baumwolle",
+     "Stoffgewicht: 180 g/m²",
+     "Passform: Regular",
+     "Größen: S, M, L, XL, XXL",
+     "Farben: Weiß, Schwarz, Marineblau",
+     "Pflege: Maschinenwäsche bei 30 °C"
+    ],
+    "description": "Herren-T-Shirt mit Rundhalsausschnitt, hergestellt in Vietnam. Material: 100 % Baumwolle. Stoffgewicht: 180 g/m². Passform: Regular.",
+    "compliance": "Faserzusammensetzung: 100 % Baumwolle. Hergestellt in Vietnam. Hersteller / Verantwortliche Person in der EU: Northstar Demo GmbH, Beispielstraße 1, 10115 Berlin",
+    "price": 13.99,
+    "language": "de-DE"
+   },
+   "verdict": "READY TO PUBLISH",
+   "issues": [],
+   "backTranslation": {
+    "text": "Men's crew neck T-shirt, 100% cotton, fabric weight 180 g/m²\nMaterial: 100% cotton\nFabric weight: 180 g/m²\nFit: Regular\nSizes: S, M, L, XL, XXL\nColors: White, Black, Navy blue\nCare: Machine wash at 30 °C\nMen's crew neck T-shirt, made in Vietnam. Material: 100% cotton. Fabric weight: 180 g/m². Fit: Regular.\nFiber composition: 100% cotton. Made in Vietnam. Manufacturer / Responsible person in the EU: Northstar Demo GmbH, Beispielstraße 1, 10115 Berlin",
+    "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+    "receipt": "0xce167302a07651a328d5a9d6dc30ddcbf1ba3a9bacfb3bc0e6a2ce3be4280fcf",
+    "ok": true
+   },
+   "supplierText": {
+    "text": "Premium T-shirt, 100% cotton, 180 gsm, number one seller in Europe.",
+    "ok": false,
+    "issues": [
+     {
+      "kind": "claim",
+      "text": "The listing makes an unprovable 'best / number one' claim."
+     }
+    ]
+   },
+   "telegraph": {
+    "purchases": 7,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x19b95b4d1aacf8125079876873e49d05d91550987fe3b147d7400c8077441c40",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0x2d1f8d04c9dddfcd3edab317c94b9447fb90cc0ae8e853b420c5bd2d4d1bc901",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x96d5852546701cf9ed045c18b51f5d6b17d33624f0669540fdbb595d35494c90",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x20724a8263b3837287fe4387cf95b9a01f00bb68869308b74306acf9587de93d",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x3f8b8c49b25de75c322873c6c6f14aa2341478c22e5e54abf6c96118564d300d",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LANGUAGE_TRANSLATION_GENERAL",
+      "miner": "Truvian ByteDance Seed Translation",
+      "receipt": "0xcb36b668f2d8cec2b018a23c22341b1d198feb126f94385c77fe9cf24c054c4c",
+      "priceUsdc": 0
+     },
+     {
+      "intent": "LANGUAGE_TRANSLATION_GENERAL",
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "receipt": "0xce167302a07651a328d5a9d6dc30ddcbf1ba3a9bacfb3bc0e6a2ce3be4280fcf",
+      "priceUsdc": 0
+     }
+    ]
+   },
+   "seed": {
+    "via": "Telegraph",
+    "miner": "Truvian ByteDance Seed Translation",
+    "model": "ByteDance seed-2-0-lite (BytePlus ModelArk)",
+    "receipt": "0xcb36b668f2d8cec2b018a23c22341b1d198feb126f94385c77fe9cf24c054c4c",
+    "ms": 17499,
+    "error": null
+   }
+  },
+  {
+   "label": "1,000 wireless earbuds from China, sold in the UK",
+   "simulatedCompetitorPrices": true,
+   "request": {
+    "market": "UK",
+    "product": {
+     "name": "True wireless earbuds",
+     "madeIn": "China",
+     "seller": "Northstar Demo Ltd, 1 Example Street, London EC1A 1AA",
+     "specs": {
+      "bluetooth": "5.3",
+      "battery_life": "8 hours (32 hours with the case)",
+      "charging": "USB-C",
+      "water_rating": "IPX4",
+      "drivers": "10 mm",
+      "marking": "UKCA",
+      "weee": "Free take-back of your old electricals when you buy this product"
+     }
+    },
+    "supplierText": "IPX7 waterproof earbuds, 50 hours playtime, best sound in its class, CE FCC certified.",
+    "order": {
+     "quantity": 1000,
+     "unitPrice": 60,
+     "quoteCurrency": "CNY",
+     "buyerCurrency": "GBP",
+     "freight": 1400,
+     "hs": "8518.30",
+     "originCountry": "CN",
+     "supplier": "Anker Innovations",
+     "supplierCountry": "CN",
+     "destination": "Felixstowe"
+    },
+    "targetMargin": 0.4,
+    "storeChecks": [
+     {
+      "product": "earbuds",
+      "store": "jlabaudio.com"
+     }
+    ],
+    "competitors": [
+     {
+      "name": "Budget ANC earbuds (UK marketplace)",
+      "price": 24.99,
+      "currency": "GBP",
+      "simulated": true
+     },
+     {
+      "name": "Mid-range earbuds (UK retailer)",
+      "price": 34.99,
+      "currency": "GBP",
+      "simulated": true
+     },
+     {
+      "name": "Brand earbuds (UK retailer)",
+      "price": 49.99,
+      "currency": "GBP",
+      "simulated": true
+     }
+    ]
+   },
+   "at": "2026-12-03T21:56:47.362Z",
+   "ms": 10758,
+   "market": "United Kingdom",
+   "language": "en-GB",
+   "product": {
+    "name": "True wireless earbuds",
+    "madeIn": "China",
+    "seller": "Northstar Demo Ltd, 1 Example Street, London EC1A 1AA",
+    "specs": {
+     "bluetooth": "5.3",
+     "battery_life": "8 hours (32 hours with the case)",
+     "charging": "USB-C",
+     "water_rating": "IPX4",
+     "drivers": "10 mm",
+     "marking": "UKCA",
+     "weee": "Free take-back of your old electricals when you buy this product"
+    }
+   },
+   "landed": {
+    "perUnit": 8.34,
+    "currency": "GBP",
+    "duty": 0,
+    "dutyRate": 0,
+    "delayDays": 0.8,
+    "decision": "ORDER",
+    "conditions": []
+   },
+   "competitors": [
+    {
+     "name": "earbuds @ jlabaudio.com",
+     "price": null,
+     "currency": null,
+     "verified": false,
+     "source": "Telegraph LIVE_SHELF_PRICE (4961)",
+     "receipt": null,
+     "error": "upstream error 422: {\n  \"error\": \"store_unavailable\",\n  \"detail\": \"store jlabaudio.com did not return a products feed (429)\"\n}"
+    },
+    {
+     "name": "Budget ANC earbuds (UK marketplace)",
+     "price": 24.99,
+     "currency": "GBP",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    },
+    {
+     "name": "Mid-range earbuds (UK retailer)",
+     "price": 34.99,
+     "currency": "GBP",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    },
+    {
+     "name": "Brand earbuds (UK retailer)",
+     "price": 49.99,
+     "currency": "GBP",
+     "verified": false,
+     "source": "merchant",
+     "note": "example figure (simulated), not verified"
+    }
+   ],
+   "price": {
+    "price": 33.99,
+    "floor": 16.68,
+    "vatRate": 0.2,
+    "competitorMedian": 34.99,
+    "basedOn": "competitor prices the merchant entered (unverified)",
+    "marginAtPrice": 70.6,
+    "belowFloor": false
+   },
+   "requirements": {
+    "mustSay": [
+     {
+      "text": "UKCA or CE marking stated",
+      "src": "Radio Equipment Regulations 2017"
+     },
+     {
+      "text": "Free take-back of old electricals (WEEE)",
+      "src": "WEEE Regulations 2013, reg. 43"
+     }
+    ],
+    "before": [
+     {
+      "text": "Declaration of conformity and WEEE producer registration",
+      "src": "https://www.gov.uk/guidance/radio-equipment-regulations-2017"
+     }
+    ]
+   },
+   "english": {
+    "title": "True wireless earbuds, Bluetooth 5.3, Battery life 8 hours (32 hours with the case), Charging USB-C",
+    "bullets": [
+     "Bluetooth: 5.3",
+     "Battery life: 8 hours (32 hours with the case)",
+     "Charging: USB-C",
+     "Water rating: IPX4",
+     "Drivers: 10 mm"
+    ],
+    "description": "True wireless earbuds, made in China. Bluetooth: 5.3. Battery life: 8 hours (32 hours with the case). Charging: USB-C.",
+    "compliance": "Made in China. UKCA marked. WEEE: Free take-back of your old electricals when you buy this product. Seller: Northstar Demo Ltd, 1 Example Street, London EC1A 1AA",
+    "price": 33.99,
+    "priceText": "£33.99",
+    "language": "en"
+   },
+   "listing": {
+    "title": "True wireless earbuds, Bluetooth 5.3, Battery life 8 hours (32 hours with the case), Charging USB-C",
+    "bullets": [
+     "Bluetooth: 5.3",
+     "Battery life: 8 hours (32 hours with the case)",
+     "Charging: USB-C",
+     "Water rating: IPX4",
+     "Drivers: 10 mm"
+    ],
+    "description": "True wireless earbuds, made in China. Bluetooth: 5.3. Battery life: 8 hours (32 hours with the case). Charging: USB-C.",
+    "compliance": "Made in China. UKCA marked. WEEE: Free take-back of your old electricals when you buy this product. Seller: Northstar Demo Ltd, 1 Example Street, London EC1A 1AA",
+    "price": 33.99,
+    "priceText": "£33.99",
+    "language": "en"
+   },
+   "verdict": "READY TO PUBLISH",
+   "issues": [],
+   "backTranslation": null,
+   "supplierText": {
+    "text": "IPX7 waterproof earbuds, 50 hours playtime, best sound in its class, CE FCC certified.",
+    "ok": false,
+    "issues": [
+     {
+      "kind": "number",
+      "text": "The listing says 7, which isn't in the facts."
+     },
+     {
+      "kind": "number",
+      "text": "The listing says 50, which isn't in the facts."
+     },
+     {
+      "kind": "claim",
+      "text": "The listing says waterproof, but the spec has no IPX7/IPX8 rating."
+     },
+     {
+      "kind": "claim",
+      "text": "The listing makes an unprovable 'best / number one' claim."
+     }
+    ]
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x4d39558931f44261b8ebaf5ddd69cb1c3575f316fd5469f7b8c9a856f90deeae",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0xc9d5badf26e983a24eff005af6c6d305c79e376b8bf88d6b3700390655de3517",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x22424396edbf2be73c2fd2fd3b86d922e3e5377259aadabd0cbef1b5cb24cb0a",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x536c16ca197e8a88bd65dfcaa7313bf19047dc9eb069443b1abfb1e232d62386",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0xd2ecb587645dd281e4944a71969b38d976e132f50b8858677c2c805306f25d89",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "seed": null
+  }
+ ]
+}

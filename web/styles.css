@@ -185,3 +185,8 @@ h3 { font: 600 15px var(--display); margin: 0; }
 .ord-list { margin: 10px 0 0; padding-left: 18px; } .ord-list li { margin: 4px 0; }
 .ord-rec { font-family: ui-monospace, monospace; font-size: 12px; opacity: .75; word-break: break-all; }
 .ord-cmp { margin-top: 10px; font-size: 14px; }
+
+.listing { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; background: var(--panel-2); }
+.listing .l-title { font-weight: 700; margin: 0 0 6px; }
+.listing ul { margin: 0 0 6px 18px; padding: 0; }
+.listing p { margin: 4px 0; }
