@@ -81,7 +81,7 @@ Every `record_check` and `release` carries a 32-byte evidence hash. The exact by
 curl -s "https://northstar.16-192-237-212.sslip.io/api/evidence/<hash>?raw=1" | sha256sum
 ```
 
-and compare with the hash in the deal account on Solana. Round bytes are the JSON array `[vessel Telegraph receipt, port Telegraph receipt, vessel answer, verdict code]`; a blocked supplier's bytes are the JSON of the verdict. (Suggested in [issue #1](https://github.com/imprint-hash/northstar/issues/1).)
+and compare with the hash in the deal account on Solana. Round bytes are the JSON array `[vessel Telegraph receipt, port Telegraph receipt, vessel answer, verdict code]`; a blocked supplier's bytes are the JSON of the verdict.
 
 ## Problems met on real ships, and the fix
 
