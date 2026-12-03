@@ -59,7 +59,10 @@ const STOPPED_KN = 1, FRESH_MIN = 60, CONFIRM_MIN = 30, DARK_MIN = 360;
 // Where is the ship relative to the deal's port, from one Quay answer (via Telegraph).
 export function position(deal, vessel) {
   const dest = findPort(deal.port);
-  const v = vessel?.result;
+  // Quay leaves the "now" fields null when its last fix is over 2 h old and gives that fix under last_known;
+  // Northstar still uses it, so an old fix is judged as STALE_FIX / DARK rather than "not seen".
+  const r = vessel?.result;
+  const v = r?.latitude == null && r?.last_known?.latitude != null ? { ...r, ...r.last_known } : r;
   if (!dest || !vessel?.ok || v?.latitude == null) return null;
   const ageMin = (Date.now() - Date.parse(v.observed_at)) / 60000;
   const z = zoneDistance(dest, v.latitude, v.longitude);
