@@ -7,7 +7,11 @@ import { checkSupplier, checkVoyage } from "./checks.mjs";
 import * as chain from "./chain.mjs";
 
 const CODES = { AT_SEA: 2, ARRIVING: 3, IN_PORT_CONFIRMING: 4, STALE_FIX: 5, DARK: 6, NOT_SEEN: 7, NO_ANSWER: 8, UNKNOWN_PORT: 9, SUPPLIER_BLOCKED: 10, SOURCES_CONFLICT: 11, ARRIVED: 1 };
-const evidenceHash = (round) => crypto.createHash("sha256").update(JSON.stringify([round.vessel?.receipt, round.port?.receipt, round.vessel?.result, round.verdict?.code])).digest();
+// The exact bytes behind each on-chain evidence hash. They are published at /api/evidence/<hash> so anyone can
+// fetch them, hash them (sha256) and compare with the deal account on Solana.
+export const evidenceBytes = (round) => JSON.stringify([round.vessel?.receipt, round.port?.receipt, round.vessel?.result, round.verdict?.code]);
+export const supplierEvidenceBytes = (verdict) => JSON.stringify(verdict);
+const evidenceHash = (round) => crypto.createHash("sha256").update(evidenceBytes(round)).digest();
 
 export async function tick(log = console.log) {
   const db = load();
@@ -26,8 +30,9 @@ export async function tick(log = console.log) {
       log(`[${deal.id}] supplier: ${deal.supplierCheck.verdict.ok ? "ok" : "BLOCKED"} ${deal.supplierCheck.verdict.flags.map((f) => f.code).join(",")}`);
       if (!deal.supplierCheck.verdict.ok) {
         deal.state = "SUPPLIER_BLOCKED";
-        const tx = await chain.recordCheck(deal, CODES.SUPPLIER_BLOCKED, crypto.createHash("sha256").update(JSON.stringify(deal.supplierCheck.verdict)).digest()).catch((e) => ({ error: e.message }));
-        deal.events = [...(deal.events || []), { at: new Date().toISOString(), kind: "blocked", tx }];
+        const h = crypto.createHash("sha256").update(supplierEvidenceBytes(deal.supplierCheck.verdict)).digest();
+        const tx = await chain.recordCheck(deal, CODES.SUPPLIER_BLOCKED, h).catch((e) => ({ error: e.message }));
+        deal.events = [...(deal.events || []), { at: new Date().toISOString(), kind: "blocked", evidence: h.toString("hex"), tx }];
         save(db); continue;
       }
       save(db);

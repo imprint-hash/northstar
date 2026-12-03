@@ -73,6 +73,16 @@ Once goods have a landed cost, the merchant's next questions are: *what do I sel
 
 **What the network could and couldn't answer** (3 Dec): no Telegraph seller returned a competitor's shelf price. The default route answered `null`; Atlas (4961) reads Shopify catalogues but every store tried refused it (403/429/520); Shelf Truth (6213) was down. So the competitor prices in these runs are **simulated** (typed in, and labelled so in the output and on the page). Freight quotes from ChainSight came back as 4,200 and then 2,000 for the same lane with no currency, so Northstar uses the merchant's own freight figure. Translation is where the network is strong: Seed kept every figure (9,99 €, 100 %, 180 g/m², 30 °C).
 
+## Check any on-chain record yourself
+
+Every `record_check` and `release` carries a 32-byte evidence hash. The exact bytes behind it are published at **`/api/evidence/<hash>`** (and as raw bytes with `?raw=1`), linked as *evidence* next to each on-chain record on the page. Anyone (the buyer, the supplier, whoever finances the cargo) can recompute it:
+
+```bash
+curl -s "https://northstar.16-192-237-212.sslip.io/api/evidence/<hash>?raw=1" | sha256sum
+```
+
+and compare with the hash in the deal account on Solana. Round bytes are the JSON array `[vessel Telegraph receipt, port Telegraph receipt, vessel answer, verdict code]`; a blocked supplier's bytes are the JSON of the verdict. (Suggested in [issue #1](https://github.com/imprint-hash/northstar/issues/1).)
+
 ## Problems met on real ships, and the fix
 
 - **Two ships called ELISE, 780 km apart.** Asking by name returned the wrong one. Deals now store the MMSI and ask by it.

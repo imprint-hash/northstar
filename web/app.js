@@ -95,6 +95,7 @@ function renderDetail(d) {
     if (r.corroboration) meta.push(`2nd source: ${esc(r.corroboration.status.toLowerCase())}`);
     if (r.port?.ok) meta.push(`port: ${esc(r.port.result.vessels_waiting)} waiting, ${esc(r.port.result.congestion_level)}`);
     if (r.tx?.url) meta.push(`<a href="${esc(r.tx.url)}" target="_blank" rel="noopener">${v.action === "RELEASE" ? "release" : "on-chain record"} ↗</a>`);
+    if (r.tx?.url && r.evidence) meta.push(`<a href="api/evidence/${esc(r.evidence)}" target="_blank" rel="noopener" title="The exact bytes behind this round's on-chain hash: sha256 them and compare">evidence ↗</a>`);
     events.push({ cls: v.action === "RELEASE" ? "paid" : v.code === "DARK" ? "bad" : "", at: r.at, text: esc(v.text || v.code), meta });
   }
   if (d.refundTx?.signature) events.push({ cls: "ok", at: d.events?.at(-1)?.at || d.deadline, text: "Deadline passed without arrival: the buyer was refunded.", meta: [`<a href="${tx(d.refundTx.signature)}" target="_blank" rel="noopener">refund ↗</a>`] });

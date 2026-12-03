@@ -4,7 +4,8 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { load, save } from "./store.mjs";
-import { tick } from "./run.mjs";
+import { tick, evidenceBytes, supplierEvidenceBytes } from "./run.mjs";
+import crypto from "node:crypto";
 import { keypair, openDeal, readDeal, explorer } from "./chain.mjs";
 import { findPort } from "./verify.mjs";
 
@@ -165,6 +166,25 @@ http.createServer(async (req, res) => {
         supplier: String(b.supplier || "").slice(0, 80) || null, supplierCountry: String(b.supplierCountry || b.originCountry || "").slice(0, 40), destination: String(b.destination || "").slice(0, 40) };
       if (!input.quantity || !input.unitPrice || !input.destination) return send(res, 400, { error: "Quantity, unit price and destination port are required." });
       try { return send(res, 200, await beforeYouOrder(input)); } catch (e) { return send(res, 400, { error: e.message }); }
+    }
+    if (u.pathname.startsWith("/api/evidence/")) {
+      // The exact bytes behind an on-chain evidence hash: sha256(bytes) must equal the hash in the deal account.
+      const h = u.pathname.slice("/api/evidence/".length).toLowerCase();
+      if (!/^[0-9a-f]{64}$/.test(h)) return send(res, 400, { error: "Give the 64-hex-character evidence hash." });
+      const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
+      for (const d of load().deals) {
+        const cands = [...(d.rounds || []).map((r) => ({ at: r.at, kind: "round", tx: r.tx?.signature || null, bytes: evidenceBytes(r) })),
+          ...(d.supplierCheck ? [{ at: d.supplierCheck.at, kind: "supplier_blocked", tx: (d.events || []).find((e) => e.kind === "blocked")?.tx?.signature || null, bytes: supplierEvidenceBytes(d.supplierCheck.verdict) }] : [])];
+        const hit = cands.find((c) => sha(c.bytes) === h);
+        if (hit) {
+          if (u.searchParams.get("raw") === "1") { res.writeHead(200, { "Content-Type": "application/octet-stream", "Access-Control-Allow-Origin": "*" }); return res.end(hit.bytes); }
+          return send(res, 200, { sha256: h, matches: true, deal: d.address, dealUrl: `https://explorer.solana.com/address/${d.address}?cluster=devnet`, at: hit.at, kind: hit.kind,
+            tx: hit.tx ? { signature: hit.tx, url: explorer(hit.tx) } : null, bytes: hit.bytes,
+            howToCheck: `curl -s "https://northstar.16-192-237-212.sslip.io/api/evidence/${h}?raw=1" | sha256sum  # must print ${h}`,
+            layout: hit.kind === "round" ? "JSON array: [vessel Telegraph receipt, port Telegraph receipt, vessel answer, verdict code]" : "JSON of the supplier verdict" });
+        }
+      }
+      return send(res, 404, { error: "No round with that evidence hash on this Northstar instance." });
     }
     if (u.pathname === "/api/sell-abroad/examples") { try { return send(res, 200, JSON.parse(fs.readFileSync(path.join(path.dirname(WEB), "docs", "sell-abroad.json"), "utf8"))); } catch { return send(res, 404, { error: "no saved runs" }); } }
     if (u.pathname === "/api/sell-abroad" && req.method === "POST") {
