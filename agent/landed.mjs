@@ -5,6 +5,7 @@
 // OFAC list for sanctions). The arithmetic is plain code: no model invents a number.
 import { ask, QUAY } from "./telegraph.mjs";
 import { checkSupplier } from "./checks.mjs";
+import { askQwen, checkQwen, qwenConfigured } from "./qwen.mjs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const PORTS = (() => { const p = require("./ports.cjs"); return Array.isArray(p) ? p : p.PORTS || Object.values(p).find(Array.isArray); })();
@@ -176,6 +177,8 @@ export async function beforeYouOrder(input) {
   const from = String(input.quoteCurrency || "USD").toUpperCase(), to = String(input.buyerCurrency || "USD").toUpperCase();
   const t0 = Date.now();
   const fxAsk = (miner) => ask("CURRENCY_EXCHANGE_CONVERT", { from_currency: from, to_currency: to, amount: 1000 }, { miner: miner.id });
+  // Qwen answers the same question in parallel, from memory; its figures are checked below.
+  const qwenP = input.qwen !== false && qwenConfigured() ? askQwen({ ...input, destination: `${port.names[0]} (${port.code})` }) : Promise.resolve(null);
   const [fx1, fx2, portAns, independent, duty, supplier] = await Promise.all([
     from === to ? null : fxAsk(FX_MINERS[0]),
     from === to ? null : fxAsk(FX_MINERS[1]),
@@ -195,7 +198,7 @@ export async function beforeYouOrder(input) {
   // Each Telegraph answer agrees with the independent source?
   const fxCheck = independent?.rate ? rates.filter((x) => x.rate).map((x) => ({ miner: x.miner, diffPct: Number((((x.rate - independent.rate) / independent.rate) * 100).toFixed(2)) })) : [];
   const receipts = [fx1, fx2, portAns, supplier?.registry, supplier?.sanctions].filter((a) => a && a.receipt).map((a) => ({ intent: a.intent, miner: a.miner, receipt: a.receipt, priceUsdc: a.priceUsdc }));
-  return {
+  const out = {
     at: new Date().toISOString(), input: { ...input, destination: `${port.names[0]} (${port.code})` }, ms: Date.now() - t0,
     result, evidence: {
       fx: { telegraph: rates, independent, agreement: fxCheck },
@@ -204,4 +207,8 @@ export async function beforeYouOrder(input) {
     },
     telegraph: { purchases: receipts.length, costUsdc: Number(receipts.reduce((s, x) => s + (x.priceUsdc || 0), 0).toFixed(3)), receipts },
   };
+  const qwen = await qwenP;
+  if (qwen) out.qwen = { model: qwen.model, provider: qwen.provider, id: qwen.id, ms: qwen.ms, raw: qwen.raw, error: qwen.error,
+    claims: qwen.claims, check: qwen.ok ? checkQwen(qwen.claims, out, input) : null };
+  return out;
 }

@@ -285,11 +285,27 @@ load(); setInterval(load, 20000);
       <p class="ord-cmp">FX (${e(run.input.quoteCurrency)}→${e(run.input.buyerCurrency)}) · ${fx} · independent ${ev.fx.independent?.rate != null ? Number(Number(ev.fx.independent.rate).toPrecision(4)) : "—"} (${e(ev.fx.independent?.source || "")})</p>
       <p class="ord-cmp">Port: ${ev.port.vessels_waiting ?? "—"} ships waiting, ~${Math.round(ev.port.wait_hours ?? 0)} h, ${e(ev.port.congestion_level || "no reading")} (${e(ev.port.miner || "Quay")})${ev.duty ? ` · Duty: ${ev.duty.hts ? `HTS ${e(ev.duty.hts)}` : `code ${e(ev.duty.commodity)}`} "${e(ev.duty.general)}"${ev.duty.preferential ? `, ${e(ev.duty.preferential.origin)} preferential "${e(ev.duty.preferential.general)}"` : ""} (${e(ev.duty.source)})` : ""}</p>
       <p class="ord-rec">${run.telegraph.purchases} Telegraph purchases, ${run.telegraph.costUsdc} USDC · receipts: ${run.telegraph.receipts.map((x) => e(x.receipt.slice(0, 10)) + "…").join(" ")}</p>
+      ${qwenBlock(run.qwen, c)}
     </article>`;
+  }
+  function qwenBlock(q, c) {
+    if (!q) return "";
+    if (!q.check) return `<div class="qw"><p class="qw-h"><b>Qwen's answer</b> could not be read${q.error ? `: ${e(q.error)}` : ""}.</p></div>`;
+    const k = q.check, cls = /^UNSAFE/.test(k.verdict) ? "no" : /^CORRECTED/.test(k.verdict) ? "cond" : "ok";
+    const v = (x) => (x == null ? "—" : typeof x === "boolean" ? (x ? "yes" : "no") : typeof x === "number" ? Number(x.toPrecision(5)) : e(x));
+    const rows = k.claims.map((x) => `<tr class="qw-${x.status === "right" ? "ok" : x.status === "wrong" ? "bad" : "na"}"><td>${e(x.label)}</td><td>${v(x.qwen)}</td><td>${v(x.verified)}</td><td>${x.status === "right" ? "✓" : x.status === "wrong" ? "✗" : "–"} ${e(x.status)}${x.note ? `<small>${e(x.note)}</small>` : ""}${x.impact ? `<small>${money(x.impact, c)} at stake</small>` : ""}</td><td><small>${e(x.source || "")}</small></td></tr>`).join("");
+    return `<div class="qw">
+      <div class="ord-head"><p class="qw-h"><b>Checking Qwen's answer</b> · ${e(q.model)} on ${e(q.provider)}, ${(q.ms / 1000).toFixed(1)} s</p><span class="ord-dec ${cls}">${k.right}/${k.checked} right</span></div>
+      <p class="qw-v">${e(k.verdict)}${k.moneyAtRisk ? ` · <b>${money(k.moneyAtRisk, c)}</b> at stake if the buyer had acted on Qwen alone` : ""}</p>
+      <div class="qw-t"><table><thead><tr><th>Claim</th><th>Qwen said</th><th>Checked</th><th>Result</th><th>Checked against</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${q.claims?.reason ? `<p class="ord-cmp">Qwen's reason: “${e(q.claims.reason)}”</p>` : ""}
+    </div>`;
   }
   fetch("/api/before-you-order/examples").then((r) => r.json()).then((d) => {
     if (!d.runs) return;
-    $o("orderOut").innerHTML = `<p class="muted small">Saved live runs (${new Date(d.at).toLocaleString()}):</p>` + d.runs.map((r) => card(r, r.case)).join("");
+    const s = d.summary;
+    const head = s ? `<p class="qw-v">Qwen checked on ${s.qwenAnswered} live orders: <b>${s.claimsWrong} of ${s.claimsChecked}</b> figures wrong${s.unsafe.length ? `, and it said "order" to ${s.unsafe.length === 1 ? "a supplier" : s.unsafe.length + " suppliers"} on the sanctions list` : ""}. Checking it cost ${s.telegraphPurchases} Telegraph purchases (${s.telegraphCostUsdc} USDC).</p>` : "";
+    $o("orderOut").innerHTML = head + `<p class="muted small">Saved live runs (${new Date(d.at).toLocaleString()}):</p>` + d.runs.filter((r) => r.result).map((r) => card(r, r.case)).join("");
   }).catch(() => {});
   f.addEventListener("submit", async (ev) => {
     ev.preventDefault();
