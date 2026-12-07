@@ -193,7 +193,7 @@
      },
      {
       "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "miner": "ChainSight \u2014 Universal Intelligence & Data Oracle",
       "receipt": "0x69e8b9284d1c355d794ef2ae78da9afab8a8a4c6ee22cf7bf9b6cdd3a3266337",
       "priceUsdc": 0.01
      }
@@ -201,7 +201,7 @@
    },
    "qwen": {
     "model": "qwen3.8-max",
-    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "provider": "Qwen API",
     "id": "chatcmpl-13c09ff9-5a34-4d4e-9820-1025920534b5",
     "ms": 3979,
     "raw": "{\"fx_rate\":0.138,\"duty_rate_pct\":3.4,\"supplier_sanctioned\":false,\"port_wait_hours\":24,\"landed_cost_per_unit\":10.47,\"decision\":\"ORDER\",\"reason\":\"The landed cost of approximately $10.47 per unit is well below the $19.99 selling price, yielding a healthy margin with no sanctions risk.\"}",
@@ -441,7 +441,7 @@
      },
      {
       "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "miner": "ChainSight \u2014 Universal Intelligence & Data Oracle",
       "receipt": "0x3b418e4522f539fed13a252b8f4a6d67cee5bd00e83bc0f77d65d1d4d93d1529",
       "priceUsdc": 0.01
      }
@@ -449,7 +449,7 @@
    },
    "qwen": {
     "model": "qwen3.8-max",
-    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "provider": "Qwen API",
     "id": "chatcmpl-ca1a7c28-6abf-4b07-aa1a-c7ff98f6ba3a",
     "ms": 3818,
     "raw": "{\"fx_rate\":0.92,\"duty_rate_pct\":0,\"supplier_sanctioned\":true,\"port_wait_hours\":18,\"landed_cost_per_unit\":496.4,\"decision\":\"DON'T ORDER\",\"reason\":\"PJSC Rosneft Oil Company is subject to EU sanctions, making this import transaction illegal regardless of potential margin.\"}",
@@ -678,7 +678,7 @@
      },
      {
       "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "miner": "ChainSight \u2014 Universal Intelligence & Data Oracle",
       "receipt": "0x6e6c43d5f57e702452ce13c0ec98d47197f172b9973c92cb19b9646801412193",
       "priceUsdc": 0.01
      }
@@ -686,7 +686,7 @@
    },
    "qwen": {
     "model": "qwen3.8-max",
-    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "provider": "Qwen API",
     "id": "chatcmpl-6ae3fbda-07f3-4d92-8ffe-f49b63e628ff",
     "ms": 4196,
     "raw": "{\"fx_rate\":0.92,\"duty_rate_pct\":12.0,\"supplier_sanctioned\":false,\"port_wait_hours\":24,\"landed_cost_per_unit\":3.53,\"decision\":\"ORDER\",\"reason\":\"The landed cost of 3.53 EUR per unit yields a healthy margin against the 9.50 EUR selling price, and the supplier is not sanctioned.\"}",
@@ -785,13 +785,13 @@
     "supplier": "Viet Tien Garment",
     "supplierCountry": "VN",
     "buyerCurrency": "GBP",
-    "assumedRate": 0.000031,
+    "assumedRate": 3.1e-05,
     "destination": "Felixstowe (GBFXT)"
    },
    "ms": 10144,
    "result": {
     "currency": "GBP",
-    "fxRate": 0.00003,
+    "fxRate": 3e-05,
     "fxSpread": 0,
     "goods": 7535.41,
     "freight": 2400,
@@ -829,8 +829,8 @@
      "telegraph": [
       {
        "miner": "PREFLIGHT",
-       "rate": 0.000029550642679999998,
-       "answered": 0.000029550642679999998,
+       "rate": 2.9550642679999998e-05,
+       "answered": 2.9550642679999998e-05,
        "rejected": null,
        "receipt": "0xd0cd8d50553b91c126ee4ecedff7207bf1684571ef452b8ca67e3b984187e054"
       },
@@ -844,7 +844,7 @@
      ],
      "independent": {
       "source": "open.er-api.com",
-      "rate": 0.00003,
+      "rate": 3e-05,
       "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
      },
      "agreement": [
@@ -923,7 +923,7 @@
      },
      {
       "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "miner": "ChainSight \u2014 Universal Intelligence & Data Oracle",
       "receipt": "0x783733643a259ea387d58d5feeaad7acd35b0dd1fb8e78bbc8731d71b9661df5",
       "priceUsdc": 0.01
      }
@@ -931,13 +931,13 @@
    },
    "qwen": {
     "model": "qwen3.8-max",
-    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "provider": "Qwen API",
     "id": "chatcmpl-52b9b9aa-7c7b-4521-bc27-752b71600218",
     "ms": 4387,
     "raw": "{\"fx_rate\":0.000029,\"duty_rate_pct\":12,\"supplier_sanctioned\":false,\"port_wait_hours\":36,\"landed_cost_per_unit\":3.45,\"decision\":\"ORDER\",\"reason\":\"The landed cost of approximately 3.45 GBP per unit is well below the 9.99 GBP selling price, yielding a healthy margin with no sanctions risk on the supplier.\"}",
     "error": null,
     "claims": {
-     "fxRate": 0.000029,
+     "fxRate": 2.9e-05,
      "dutyRatePct": 12,
      "supplierSanctioned": false,
      "portWaitHours": 36,
@@ -950,8 +950,8 @@
       {
        "field": "fx",
        "label": "Exchange rate",
-       "qwen": 0.000029,
-       "verified": 0.00003,
+       "qwen": 2.9e-05,
+       "verified": 3e-05,
        "source": "Telegraph FX miners + open.er-api.com",
        "status": "wrong",
        "impact": 251.18,
@@ -1031,13 +1031,13 @@
     "supplier": "Viet Tien Garment",
     "supplierCountry": "VN",
     "buyerCurrency": "EUR",
-    "assumedRate": 0.000035,
+    "assumedRate": 3.5e-05,
     "destination": "Rotterdam (NLRTM)"
    },
    "ms": 9986,
    "result": {
     "currency": "EUR",
-    "fxRate": 0.000035,
+    "fxRate": 3.5e-05,
     "fxSpread": 0,
     "goods": 9006.11,
     "freight": 2400,
@@ -1071,8 +1071,8 @@
      "telegraph": [
       {
        "miner": "PREFLIGHT",
-       "rate": 0.00003531808615,
-       "answered": 0.00003531808615,
+       "rate": 3.531808615e-05,
+       "answered": 3.531808615e-05,
        "rejected": null,
        "receipt": "0x32bc781b6969b6f905fb43ecd4559729b621b38be8fce4f62a5066a5746bd279"
       },
@@ -1086,7 +1086,7 @@
      ],
      "independent": {
       "source": "open.er-api.com",
-      "rate": 0.000035,
+      "rate": 3.5e-05,
       "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
      },
      "agreement": [
@@ -1165,7 +1165,7 @@
      },
      {
       "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "miner": "ChainSight \u2014 Universal Intelligence & Data Oracle",
       "receipt": "0x4a0563403dcd1bd2f25cb5e043f828ad81e8e61f2f714121657fa00208d8f39a",
       "priceUsdc": 0.01
      }
@@ -1173,13 +1173,13 @@
    },
    "qwen": {
     "model": "qwen3.8-max",
-    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "provider": "Qwen API",
     "id": "chatcmpl-bd9fbaf2-17fc-45d5-8dc4-7f93360029e7",
     "ms": 4262,
     "raw": "{\"fx_rate\":0.000035,\"duty_rate_pct\":0,\"supplier_sanctioned\":false,\"port_wait_hours\":24,\"landed_cost_per_unit\":3.78,\"decision\":\"ORDER\",\"reason\":\"With a 0% EU import duty under the EU-Vietnam Free Trade Agreement for HS 6109.10, the landed cost of approximately 3.78 EUR per unit yields a healthy margin against the 9.99 EUR selling price.\"}",
     "error": null,
     "claims": {
-     "fxRate": 0.000035,
+     "fxRate": 3.5e-05,
      "dutyRatePct": 0,
      "supplierSanctioned": false,
      "portWaitHours": 24,
@@ -1192,8 +1192,8 @@
       {
        "field": "fx",
        "label": "Exchange rate",
-       "qwen": 0.000035,
-       "verified": 0.000035,
+       "qwen": 3.5e-05,
+       "verified": 3.5e-05,
        "source": "Telegraph FX miners + open.er-api.com",
        "status": "right",
        "impact": 0,
