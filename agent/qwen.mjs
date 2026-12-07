@@ -7,9 +7,24 @@
 // Qwen is called on Alibaba Cloud Model Studio (DashScope, OpenAI-compatible endpoint). Any
 // OpenAI-compatible host serving a Qwen model works via QWEN_BASE_URL / QWEN_MODEL.
 import fs from "node:fs";
+import https from "node:https";
 
 const BASE = process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1";
 const MODEL = process.env.QWEN_MODEL || "qwen-plus";
+const PROVIDER = process.env.QWEN_PROVIDER || null;
+// QWEN_INSECURE_TLS=1 skips certificate checks for the Qwen call only (a gateway whose certificate expired);
+// every Telegraph call keeps full TLS checks.
+const INSECURE = process.env.QWEN_INSECURE_TLS === "1";
+function postJson(url, body, headers) {
+  if (!INSECURE) return fetch(url, { method: "POST", signal: AbortSignal.timeout(90e3), headers: { "content-type": "application/json", ...headers }, body }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => null) }));
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const req = https.request({ hostname: u.hostname, path: u.pathname + u.search, method: "POST", rejectUnauthorized: false, timeout: 90e3, headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body), ...headers } }, (res) => {
+      let d = ""; res.on("data", (c) => (d += c)); res.on("end", () => { let j = null; try { j = JSON.parse(d); } catch {} resolve({ status: res.statusCode, json: j }); });
+    });
+    req.on("timeout", () => req.destroy(new Error("Qwen timed out"))); req.on("error", reject); req.end(body);
+  });
+}
 
 let key;
 export function qwenKey() {
@@ -58,15 +73,11 @@ export async function askQwen(input) {
   if (!qwenKey()) return { ok: false, error: "Qwen is not configured (QWEN_API_KEY)", ms: 0 };
   const prompt = qwenPrompt(input);
   try {
-    const r = await fetch(`${BASE}/chat/completions`, {
-      method: "POST", signal: AbortSignal.timeout(60e3),
-      headers: { "content-type": "application/json", authorization: `Bearer ${qwenKey()}` },
-      body: JSON.stringify({ model: MODEL, temperature: 0, max_tokens: 400, enable_thinking: false, messages: [{ role: "user", content: prompt }] }),
-    });
-    const j = await r.json().catch(() => null);
+    const r = await postJson(`${BASE.replace(/\/chat\/completions$/, "")}/chat/completions`, JSON.stringify({ model: MODEL, temperature: 0, max_tokens: 800, enable_thinking: false, messages: [{ role: "user", content: prompt }] }), { authorization: `Bearer ${qwenKey()}` });
+    const j = r.json;
     const text = j?.choices?.[0]?.message?.content || "";
     const claims = parseQwen(text);
-    return { ok: Boolean(claims), model: j?.model || MODEL, provider: BASE.includes("aliyuncs") ? "Alibaba Cloud Model Studio" : new URL(BASE).host,
+    return { ok: Boolean(claims), model: j?.model || MODEL, provider: PROVIDER || (BASE.includes("aliyuncs") ? "Alibaba Cloud Model Studio" : new URL(BASE).host),
       id: j?.id || null, prompt, raw: text.slice(0, 2000), claims, ms: Date.now() - t0, error: claims ? null : (j?.error?.message || j?.message || `no JSON in Qwen's reply (${r.status})`) };
   } catch (e) { return { ok: false, error: String(e.message || e), ms: Date.now() - t0 }; }
 }
@@ -87,7 +98,7 @@ export function checkQwen(claims, run, input) {
   else if (R.fxRate) {
     const off = (claims.fxRate - R.fxRate) / R.fxRate;
     add("fx", "Exchange rate", claims.fxRate, R.fxRate, "Telegraph FX miners + open.er-api.com", Math.abs(off) <= TOL.fx ? "right" : "wrong",
-      Math.abs(off) <= TOL.fx ? 0 : Math.abs(off) * (R.goods || 0), `${(off * 100).toFixed(1)}% ${off > 0 ? "above" : "below"} today's rate`);
+      Math.abs(off) <= TOL.fx ? 0 : Math.abs(off) * (R.goods || 0), Math.abs(off) <= TOL.fx ? null : `${(off * 100).toFixed(1)}% ${off > 0 ? "above" : "below"} today's rate`);
   }
 
   // Import duty

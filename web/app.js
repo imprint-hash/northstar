@@ -304,7 +304,7 @@ load(); setInterval(load, 20000);
   fetch("/api/before-you-order/examples").then((r) => r.json()).then((d) => {
     if (!d.runs) return;
     const s = d.summary;
-    const head = s ? `<p class="qw-v">Qwen checked on ${s.qwenAnswered} live orders: <b>${s.claimsWrong} of ${s.claimsChecked}</b> figures wrong${s.unsafe.length ? `, and it said "order" to ${s.unsafe.length === 1 ? "a supplier" : s.unsafe.length + " suppliers"} on the sanctions list` : ""}. Checking it cost ${s.telegraphPurchases} Telegraph purchases (${s.telegraphCostUsdc} USDC).</p>` : "";
+    const head = s ? `<p class="qw-v">Qwen (${e(d.model || "Qwen")}) checked on ${s.qwenAnswered} live orders: <b>${s.claimsWrong} of ${s.claimsChecked}</b> figures wrong, and the wrong call on ${s.decisionsWrong ?? "?"} of ${s.qwenAnswered} orders${s.unsafe.length ? `, including "order" to a sanctioned supplier` : ""}.${s.qwenCaughtSanctions ? " It did catch the sanctioned supplier." : ""} Checking it cost ${s.telegraphPurchases} Telegraph purchases (${s.telegraphCostUsdc} USDC).</p>` : "";
     $o("orderOut").innerHTML = head + `<p class="muted small">Saved live runs (${new Date(d.at).toLocaleString()}):</p>` + d.runs.filter((r) => r.result).map((r) => card(r, r.case)).join("");
   }).catch(() => {});
   f.addEventListener("submit", async (ev) => {

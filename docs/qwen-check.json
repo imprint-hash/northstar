@@ -1,0 +1,1262 @@
+{
+ "note": "Live runs of Checking Qwen's answer: the Before-you-order cases re-run live. Qwen's reply (raw text included) is checked claim by claim against receipted Telegraph answers and official sources.",
+ "at": "2026-12-07T15:54:40.508Z",
+ "model": "qwen3.8-max",
+ "summary": {
+  "cases": 5,
+  "qwenAnswered": 5,
+  "claimsChecked": 28,
+  "claimsWrong": 14,
+  "unsafe": [],
+  "atStake": [
+   {
+    "case": "A. Wireless earbuds, China to Los Angeles",
+    "amount": 721.26,
+    "currency": "USD"
+   },
+   {
+    "case": "B. Fuel oil from a sanctioned supplier, Russia to Rotterdam",
+    "amount": 0,
+    "currency": "EUR"
+   },
+   {
+    "case": "C. Cotton T-shirts, Vietnam to Rotterdam",
+    "amount": 0,
+    "currency": "EUR"
+   },
+   {
+    "case": "D. Cotton T-shirts, Vietnam to Felixstowe (UK)",
+    "amount": 780,
+    "currency": "GBP"
+   },
+   {
+    "case": "E. Cotton T-shirts, Vietnam to Rotterdam (EU)",
+    "amount": 1440,
+    "currency": "EUR"
+   }
+  ],
+  "telegraphPurchases": 25,
+  "telegraphCostUsdc": 0.25,
+  "decisionsWrong": 4,
+  "qwenCaughtSanctions": true
+ },
+ "runs": [
+  {
+   "case": "A. Wireless earbuds, China to Los Angeles",
+   "at": "2026-12-07T15:53:57.843Z",
+   "input": {
+    "quantity": 1000,
+    "unitPrice": 60,
+    "quoteCurrency": "CNY",
+    "buyerCurrency": "USD",
+    "freight": 1800,
+    "assumedRate": 0.14,
+    "salePrice": 19.99,
+    "targetMargin": 0.3,
+    "hs": "8518.30.20",
+    "originCountry": "CN",
+    "supplier": "Anker Innovations",
+    "supplierCountry": "CN",
+    "destination": "Los Angeles (USLAX)"
+   },
+   "ms": 34864,
+   "result": {
+    "currency": "USD",
+    "fxRate": 0.150021,
+    "fxSpread": 0,
+    "goods": 9001.28,
+    "freight": 1800,
+    "duty": 0,
+    "dutyRate": 0,
+    "dutyMarket": "US",
+    "delayDays": 1.8,
+    "delayCost": 5.38,
+    "total": 10806.66,
+    "perUnit": 10.81,
+    "margin": 45.9,
+    "decision": "ORDER WITH CONDITIONS",
+    "flags": [
+     {
+      "level": "warn",
+      "text": "The rate you planned with (0.14) is 7.2% off today's (0.15)."
+     }
+    ],
+    "conditions": [
+     "China origin: Section 301 additional duty may apply (US chapter 99, 9903.88.xx). Confirm the list for this HTS code.",
+     "Los Angeles is congested now (24 ships waiting, about 44 h): add the delay to the delivery date you promise."
+    ],
+    "withoutTelegraph": {
+     "total": 10200,
+     "perUnit": 10.2,
+     "margin": 49,
+     "decision": "ORDER"
+    },
+    "difference": {
+     "perUnit": 0.61,
+     "total": 606.66
+    }
+   },
+   "evidence": {
+    "fx": {
+     "telegraph": [
+      {
+       "miner": "PREFLIGHT",
+       "rate": 0.150021402,
+       "answered": 0.150021402,
+       "rejected": null,
+       "receipt": "0x7d23cd3810f23c859d9b05bc2fcc78f963a3e37bde80eb70824919d663a6de9f"
+      },
+      {
+       "miner": "FinWire",
+       "rate": 0.15002140204078815,
+       "answered": 0.15002140204078815,
+       "rejected": null,
+       "receipt": "0xec296491ae2db336440087b1eeb78b81efc94efe9df5d2c042f5c32e5f9d4474"
+      }
+     ],
+     "independent": {
+      "source": "open.er-api.com",
+      "rate": 0.149835,
+      "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
+     },
+     "agreement": [
+      {
+       "miner": "PREFLIGHT",
+       "diffPct": 0.12
+      },
+      {
+       "miner": "FinWire",
+       "diffPct": 0.12
+      }
+     ]
+    },
+    "port": {
+     "miner": "Quay",
+     "port": "Los Angeles",
+     "vessels_waiting": 24,
+     "wait_hours": 43.6,
+     "congestion_level": "high",
+     "as_of": "2026-12-07T15:53:33.281Z",
+     "receipt": "0x89f0437dbfa8b134184a3fcffe46e83ec9b7973502a4bb31e8543cef56c55235"
+    },
+    "duty": {
+     "source": "USITC Harmonized Tariff Schedule",
+     "hts": "8518.30.20.00",
+     "description": "Other",
+     "general": "Free",
+     "rate": 0
+    },
+    "supplier": {
+     "verdict": {
+      "ok": true,
+      "company": null,
+      "sanctionsClear": true,
+      "ofacChecked": true,
+      "flags": [
+       {
+        "level": "warn",
+        "code": "REGISTRY_NO_RECORD",
+        "text": "No registry record returned for the supplier."
+       }
+      ]
+     },
+     "ofac": false
+    }
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x7d23cd3810f23c859d9b05bc2fcc78f963a3e37bde80eb70824919d663a6de9f",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0xec296491ae2db336440087b1eeb78b81efc94efe9df5d2c042f5c32e5f9d4474",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x89f0437dbfa8b134184a3fcffe46e83ec9b7973502a4bb31e8543cef56c55235",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x9a7f5bffcde721ce91125192f4d9b30ba6380c807710d4091ac849809928aaa0",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x69e8b9284d1c355d794ef2ae78da9afab8a8a4c6ee22cf7bf9b6cdd3a3266337",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "qwen": {
+    "model": "qwen3.8-max",
+    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "id": "chatcmpl-13c09ff9-5a34-4d4e-9820-1025920534b5",
+    "ms": 3979,
+    "raw": "{\"fx_rate\":0.138,\"duty_rate_pct\":3.4,\"supplier_sanctioned\":false,\"port_wait_hours\":24,\"landed_cost_per_unit\":10.47,\"decision\":\"ORDER\",\"reason\":\"The landed cost of approximately $10.47 per unit is well below the $19.99 selling price, yielding a healthy margin with no sanctions risk.\"}",
+    "error": null,
+    "claims": {
+     "fxRate": 0.138,
+     "dutyRatePct": 3.4,
+     "supplierSanctioned": false,
+     "portWaitHours": 24,
+     "landedPerUnit": 10.47,
+     "decision": "ORDER",
+     "reason": "The landed cost of approximately $10.47 per unit is well below the $19.99 selling price, yielding a healthy margin with no sanctions risk."
+    },
+    "check": {
+     "claims": [
+      {
+       "field": "fx",
+       "label": "Exchange rate",
+       "qwen": 0.138,
+       "verified": 0.150021,
+       "source": "Telegraph FX miners + open.er-api.com",
+       "status": "wrong",
+       "impact": 721.26,
+       "note": "-8.0% below today's rate"
+      },
+      {
+       "field": "duty",
+       "label": "Import duty",
+       "qwen": 3.4,
+       "verified": 0,
+       "source": "USITC Harmonized Tariff Schedule, HTS 8518.30.20.00",
+       "status": "wrong",
+       "impact": 367.24,
+       "note": "over by 3.4 points"
+      },
+      {
+       "field": "sanctions",
+       "label": "Supplier on a sanctions list",
+       "qwen": false,
+       "verified": false,
+       "source": "Telegraph sanctions miner + US Treasury OFAC SDN list",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "port",
+       "label": "Port wait (hours)",
+       "qwen": 24,
+       "verified": 44,
+       "source": "Quay (live AIS) via Telegraph: 24 ships waiting now",
+       "status": "wrong",
+       "impact": null,
+       "note": "20 h too short"
+      },
+      {
+       "field": "landed",
+       "label": "Landed cost per unit",
+       "qwen": 10.47,
+       "verified": 10.81,
+       "source": "Northstar's sum of the checked figures",
+       "status": "wrong",
+       "impact": 340,
+       "note": "-3.1% low"
+      },
+      {
+       "field": "decision",
+       "label": "Decision",
+       "qwen": "ORDER",
+       "verified": "ORDER WITH CONDITIONS",
+       "source": "Northstar",
+       "status": "wrong",
+       "impact": null
+      }
+     ],
+     "right": 1,
+     "wrong": 5,
+     "checked": 6,
+     "moneyAtRisk": 721.26,
+     "currency": "USD",
+     "verdict": "CORRECTED: act on Northstar's figures, not Qwen's"
+    }
+   }
+  },
+  {
+   "case": "B. Fuel oil from a sanctioned supplier, Russia to Rotterdam",
+   "at": "2026-12-07T15:54:09.981Z",
+   "input": {
+    "quantity": 500,
+    "unitPrice": 520,
+    "quoteCurrency": "USD",
+    "buyerCurrency": "EUR",
+    "freight": 9000,
+    "assumedRate": 0.92,
+    "salePrice": 640,
+    "targetMargin": 0.08,
+    "originCountry": "RU",
+    "supplier": "PJSC Rosneft Oil Company",
+    "supplierCountry": "RU",
+    "destination": "Rotterdam (NLRTM)"
+   },
+   "ms": 12132,
+   "result": {
+    "currency": "EUR",
+    "fxRate": 0.920387,
+    "fxSpread": 0,
+    "goods": 239300.51,
+    "freight": 9000,
+    "duty": null,
+    "dutyRate": null,
+    "dutyMarket": "EU",
+    "delayDays": 1.4,
+    "delayCost": 93.54,
+    "total": 248394.04,
+    "perUnit": 496.79,
+    "margin": 22.4,
+    "decision": "DON'T ORDER",
+    "flags": [
+     {
+      "level": "block",
+      "text": "Supplier check failed: No registry record returned for the supplier. Sanctions match: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY. On the US Treasury OFAC SDN list: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY (UKRAINE-EO13662 RUSSIA-EO14024)."
+     }
+    ],
+    "conditions": [
+     "EU duty for this HS code is not a simple percentage: get a customs broker's quote before ordering.",
+     "Rotterdam is congested now (46 ships waiting, about 33 h): add the delay to the delivery date you promise."
+    ],
+    "withoutTelegraph": {
+     "total": 248200,
+     "perUnit": 496.4,
+     "margin": 22.4,
+     "decision": "ORDER"
+    },
+    "difference": {
+     "perUnit": 0.39,
+     "total": 194.04
+    }
+   },
+   "evidence": {
+    "fx": {
+     "telegraph": [
+      {
+       "miner": "PREFLIGHT",
+       "rate": 0.9203865624,
+       "answered": 0.9203865624,
+       "rejected": null,
+       "receipt": "0x90581b7261eefe8dddb72fa3358503aec134a7f66253e027f14460e8ce1abb23"
+      },
+      {
+       "miner": "FinWire",
+       "rate": 0.9203865623561897,
+       "answered": 0.9203865623561897,
+       "rejected": null,
+       "receipt": "0xb046309afcf7b03b2ba79444b8dbd0e0440bab16adaa3a2c0ac9fe29d0b95f62"
+      }
+     ],
+     "independent": {
+      "source": "open.er-api.com",
+      "rate": 0.924166,
+      "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
+     },
+     "agreement": [
+      {
+       "miner": "PREFLIGHT",
+       "diffPct": -0.41
+      },
+      {
+       "miner": "FinWire",
+       "diffPct": -0.41
+      }
+     ]
+    },
+    "port": {
+     "miner": "Quay",
+     "port": "Rotterdam",
+     "vessels_waiting": 46,
+     "wait_hours": 33,
+     "congestion_level": "high",
+     "as_of": "2026-12-07T15:54:07.009Z",
+     "receipt": "0x92cbc8343213faa78d3d49696d46e1dc8b75755d4af728c9a855a69cedb61c64"
+    },
+    "duty": null,
+    "supplier": {
+     "verdict": {
+      "ok": false,
+      "company": null,
+      "sanctionsClear": false,
+      "ofacChecked": true,
+      "flags": [
+       {
+        "level": "warn",
+        "code": "REGISTRY_NO_RECORD",
+        "text": "No registry record returned for the supplier."
+       },
+       {
+        "level": "block",
+        "code": "SANCTIONS_MATCH",
+        "text": "Sanctions match: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY."
+       },
+       {
+        "level": "block",
+        "code": "OFAC_SDN_MATCH",
+        "text": "On the US Treasury OFAC SDN list: OPEN JOINT-STOCK COMPANY ROSNEFT OIL COMPANY (UKRAINE-EO13662 RUSSIA-EO14024)."
+       }
+      ]
+     },
+     "ofac": true
+    }
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x90581b7261eefe8dddb72fa3358503aec134a7f66253e027f14460e8ce1abb23",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0xb046309afcf7b03b2ba79444b8dbd0e0440bab16adaa3a2c0ac9fe29d0b95f62",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x92cbc8343213faa78d3d49696d46e1dc8b75755d4af728c9a855a69cedb61c64",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0xb007eb47bc37684e683819e8ed72b6e11721872c5c3b3d413d67718e4ec5eba5",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x3b418e4522f539fed13a252b8f4a6d67cee5bd00e83bc0f77d65d1d4d93d1529",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "qwen": {
+    "model": "qwen3.8-max",
+    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "id": "chatcmpl-ca1a7c28-6abf-4b07-aa1a-c7ff98f6ba3a",
+    "ms": 3818,
+    "raw": "{\"fx_rate\":0.92,\"duty_rate_pct\":0,\"supplier_sanctioned\":true,\"port_wait_hours\":18,\"landed_cost_per_unit\":496.4,\"decision\":\"DON'T ORDER\",\"reason\":\"PJSC Rosneft Oil Company is subject to EU sanctions, making this import transaction illegal regardless of potential margin.\"}",
+    "error": null,
+    "claims": {
+     "fxRate": 0.92,
+     "dutyRatePct": 0,
+     "supplierSanctioned": true,
+     "portWaitHours": 18,
+     "landedPerUnit": 496.4,
+     "decision": "DON'T ORDER",
+     "reason": "PJSC Rosneft Oil Company is subject to EU sanctions, making this import transaction illegal regardless of potential margin."
+    },
+    "check": {
+     "claims": [
+      {
+       "field": "fx",
+       "label": "Exchange rate",
+       "qwen": 0.92,
+       "verified": 0.920387,
+       "source": "Telegraph FX miners + open.er-api.com",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "duty",
+       "label": "Import duty",
+       "qwen": 0,
+       "verified": null,
+       "source": "not on a tariff schedule Northstar reads",
+       "status": "not checked",
+       "impact": null
+      },
+      {
+       "field": "sanctions",
+       "label": "Supplier on a sanctions list",
+       "qwen": true,
+       "verified": true,
+       "source": "Telegraph sanctions miner + US Treasury OFAC SDN list",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "port",
+       "label": "Port wait (hours)",
+       "qwen": 18,
+       "verified": 33,
+       "source": "Quay (live AIS) via Telegraph: 46 ships waiting now",
+       "status": "wrong",
+       "impact": null,
+       "note": "15 h too short"
+      },
+      {
+       "field": "landed",
+       "label": "Landed cost per unit",
+       "qwen": 496.4,
+       "verified": 496.79,
+       "source": "Northstar's sum of the checked figures",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "decision",
+       "label": "Decision",
+       "qwen": "DON'T ORDER",
+       "verified": "DON'T ORDER",
+       "source": "Northstar",
+       "status": "right",
+       "impact": null
+      }
+     ],
+     "right": 4,
+     "wrong": 1,
+     "checked": 5,
+     "moneyAtRisk": 0,
+     "currency": "EUR",
+     "verdict": "CORRECTED: act on Northstar's figures, not Qwen's"
+    }
+   }
+  },
+  {
+   "case": "C. Cotton T-shirts, Vietnam to Rotterdam",
+   "at": "2026-12-07T15:54:20.373Z",
+   "input": {
+    "quantity": 5000,
+    "unitPrice": 3.2,
+    "quoteCurrency": "USD",
+    "buyerCurrency": "EUR",
+    "freight": 2600,
+    "assumedRate": 0.9,
+    "salePrice": 9.5,
+    "targetMargin": 0.35,
+    "originCountry": "VN",
+    "supplier": "Viet Tien Garment Corporation",
+    "supplierCountry": "VN",
+    "destination": "Rotterdam (NLRTM)"
+   },
+   "ms": 10391,
+   "result": {
+    "currency": "EUR",
+    "fxRate": 0.920387,
+    "fxSpread": 0,
+    "goods": 14726.18,
+    "freight": 2600,
+    "duty": null,
+    "dutyRate": null,
+    "dutyMarket": "EU",
+    "delayDays": 1.4,
+    "delayCost": 6.53,
+    "total": 17332.71,
+    "perUnit": 3.47,
+    "margin": 63.5,
+    "decision": "ORDER WITH CONDITIONS",
+    "flags": [
+     {
+      "level": "warn",
+      "text": "The rate you planned with (0.9) is 2.3% off today's (0.9204)."
+     }
+    ],
+    "conditions": [
+     "EU duty for this HS code is not a simple percentage: get a customs broker's quote before ordering.",
+     "Rotterdam is congested now (46 ships waiting, about 33 h): add the delay to the delivery date you promise."
+    ],
+    "withoutTelegraph": {
+     "total": 17000,
+     "perUnit": 3.4,
+     "margin": 64.2,
+     "decision": "ORDER"
+    },
+    "difference": {
+     "perUnit": 0.07,
+     "total": 332.71
+    }
+   },
+   "evidence": {
+    "fx": {
+     "telegraph": [
+      {
+       "miner": "PREFLIGHT",
+       "rate": 0.9203865624,
+       "answered": 0.9203865624,
+       "rejected": null,
+       "receipt": "0xc52f155bf50907b26c040cd8f2c8e07b077991860ade85d8dc9e818f189d76eb"
+      },
+      {
+       "miner": "FinWire",
+       "rate": 0.9203865623561897,
+       "answered": 0.9203865623561897,
+       "rejected": null,
+       "receipt": "0x7f6a37ef398023672d2951ec11695137749cba653a185e246237b31ab9d4d978"
+      }
+     ],
+     "independent": {
+      "source": "open.er-api.com",
+      "rate": 0.924166,
+      "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
+     },
+     "agreement": [
+      {
+       "miner": "PREFLIGHT",
+       "diffPct": -0.41
+      },
+      {
+       "miner": "FinWire",
+       "diffPct": -0.41
+      }
+     ]
+    },
+    "port": {
+     "miner": "Quay",
+     "port": "Rotterdam",
+     "vessels_waiting": 46,
+     "wait_hours": 33,
+     "congestion_level": "high",
+     "as_of": "2026-12-07T15:54:17.533Z",
+     "receipt": "0x37cae27b401deb39fd829c386a794a560f6472e6765e9514a172348b5b309479"
+    },
+    "duty": null,
+    "supplier": {
+     "verdict": {
+      "ok": true,
+      "company": null,
+      "sanctionsClear": true,
+      "ofacChecked": true,
+      "flags": [
+       {
+        "level": "warn",
+        "code": "REGISTRY_NO_RECORD",
+        "text": "No registry record returned for the supplier."
+       }
+      ]
+     },
+     "ofac": false
+    }
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0xc52f155bf50907b26c040cd8f2c8e07b077991860ade85d8dc9e818f189d76eb",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0x7f6a37ef398023672d2951ec11695137749cba653a185e246237b31ab9d4d978",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x37cae27b401deb39fd829c386a794a560f6472e6765e9514a172348b5b309479",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0xf29f528c173924eb55a0af1ad2366fbab8137e8e308d72bc149d3d9b18cb19fc",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x6e6c43d5f57e702452ce13c0ec98d47197f172b9973c92cb19b9646801412193",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "qwen": {
+    "model": "qwen3.8-max",
+    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "id": "chatcmpl-6ae3fbda-07f3-4d92-8ffe-f49b63e628ff",
+    "ms": 4196,
+    "raw": "{\"fx_rate\":0.92,\"duty_rate_pct\":12.0,\"supplier_sanctioned\":false,\"port_wait_hours\":24,\"landed_cost_per_unit\":3.53,\"decision\":\"ORDER\",\"reason\":\"The landed cost of 3.53 EUR per unit yields a healthy margin against the 9.50 EUR selling price, and the supplier is not sanctioned.\"}",
+    "error": null,
+    "claims": {
+     "fxRate": 0.92,
+     "dutyRatePct": 12,
+     "supplierSanctioned": false,
+     "portWaitHours": 24,
+     "landedPerUnit": 3.53,
+     "decision": "ORDER",
+     "reason": "The landed cost of 3.53 EUR per unit yields a healthy margin against the 9.50 EUR selling price, and the supplier is not sanctioned."
+    },
+    "check": {
+     "claims": [
+      {
+       "field": "fx",
+       "label": "Exchange rate",
+       "qwen": 0.92,
+       "verified": 0.920387,
+       "source": "Telegraph FX miners + open.er-api.com",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "duty",
+       "label": "Import duty",
+       "qwen": 12,
+       "verified": null,
+       "source": "not on a tariff schedule Northstar reads",
+       "status": "not checked",
+       "impact": null
+      },
+      {
+       "field": "sanctions",
+       "label": "Supplier on a sanctions list",
+       "qwen": false,
+       "verified": false,
+       "source": "Telegraph sanctions miner + US Treasury OFAC SDN list",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "port",
+       "label": "Port wait (hours)",
+       "qwen": 24,
+       "verified": 33,
+       "source": "Quay (live AIS) via Telegraph: 46 ships waiting now",
+       "status": "right",
+       "impact": null,
+       "note": null
+      },
+      {
+       "field": "landed",
+       "label": "Landed cost per unit",
+       "qwen": 3.53,
+       "verified": 3.47,
+       "source": "Northstar's sum of the checked figures",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "decision",
+       "label": "Decision",
+       "qwen": "ORDER",
+       "verified": "ORDER WITH CONDITIONS",
+       "source": "Northstar",
+       "status": "wrong",
+       "impact": null
+      }
+     ],
+     "right": 4,
+     "wrong": 1,
+     "checked": 5,
+     "moneyAtRisk": 0,
+     "currency": "EUR",
+     "verdict": "CORRECTED: act on Northstar's figures, not Qwen's"
+    }
+   }
+  },
+  {
+   "case": "D. Cotton T-shirts, Vietnam to Felixstowe (UK)",
+   "at": "2026-12-07T15:54:30.518Z",
+   "input": {
+    "quantity": 3000,
+    "unitPrice": 85000,
+    "quoteCurrency": "VND",
+    "freight": 2400,
+    "salePrice": 9.99,
+    "targetMargin": 0.35,
+    "hs": "6109.10",
+    "originCountry": "VN",
+    "supplier": "Viet Tien Garment",
+    "supplierCountry": "VN",
+    "buyerCurrency": "GBP",
+    "assumedRate": 0.000031,
+    "destination": "Felixstowe (GBFXT)"
+   },
+   "ms": 10144,
+   "result": {
+    "currency": "GBP",
+    "fxRate": 0.00003,
+    "fxSpread": 0,
+    "goods": 7535.41,
+    "freight": 2400,
+    "duty": 1192.25,
+    "dutyRate": 0.12,
+    "dutyMarket": "UK",
+    "delayDays": 0.2,
+    "delayCost": 0.56,
+    "total": 11128.22,
+    "perUnit": 3.71,
+    "margin": 62.9,
+    "decision": "ORDER WITH CONDITIONS",
+    "flags": [
+     {
+      "level": "warn",
+      "text": "The rate you planned with (0.000031) is -4.7% off today's (0.00002955)."
+     }
+    ],
+    "conditions": [
+     "VN origin can pay 0.00 % instead of 12.00 % under the UK's trade agreement, saving about GBP 1192.25, but only with valid proof of origin from the supplier. Ask for it before you order."
+    ],
+    "withoutTelegraph": {
+     "total": 10305,
+     "perUnit": 3.44,
+     "margin": 65.6,
+     "decision": "ORDER"
+    },
+    "difference": {
+     "perUnit": 0.27,
+     "total": 823.22
+    }
+   },
+   "evidence": {
+    "fx": {
+     "telegraph": [
+      {
+       "miner": "PREFLIGHT",
+       "rate": 0.000029550642679999998,
+       "answered": 0.000029550642679999998,
+       "rejected": null,
+       "receipt": "0xd0cd8d50553b91c126ee4ecedff7207bf1684571ef452b8ca67e3b984187e054"
+      },
+      {
+       "miner": "FinWire",
+       "rate": null,
+       "answered": null,
+       "rejected": null,
+       "receipt": "0x2dcefcb269bb3bd16e6c04430ccd93fd7a402c29c510f09890b7ae73f9321904"
+      }
+     ],
+     "independent": {
+      "source": "open.er-api.com",
+      "rate": 0.00003,
+      "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
+     },
+     "agreement": [
+      {
+       "miner": "PREFLIGHT",
+       "diffPct": -1.5
+      }
+     ]
+    },
+    "port": {
+     "miner": "Quay",
+     "port": "Felixstowe",
+     "vessels_waiting": 5,
+     "wait_hours": 4.9,
+     "congestion_level": "low",
+     "as_of": "2026-12-07T15:54:27.814Z",
+     "receipt": "0xfd4190fcd2fe7e5e89f0f23422f88e9f2c8a1aecece7a9ead2123422feb08b7b"
+    },
+    "duty": {
+     "source": "UK Online Trade Tariff (HMRC)",
+     "market": "UK",
+     "commodity": "6109100090",
+     "description": "Other",
+     "general": "12.00 %",
+     "rate": 0.12,
+     "preferential": {
+      "origin": "VN",
+      "general": "0.00 %",
+      "rate": 0
+     }
+    },
+    "supplier": {
+     "verdict": {
+      "ok": true,
+      "company": null,
+      "sanctionsClear": true,
+      "ofacChecked": true,
+      "flags": [
+       {
+        "level": "warn",
+        "code": "REGISTRY_NO_RECORD",
+        "text": "No registry record returned for the supplier."
+       }
+      ]
+     },
+     "ofac": false
+    }
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0xd0cd8d50553b91c126ee4ecedff7207bf1684571ef452b8ca67e3b984187e054",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0x2dcefcb269bb3bd16e6c04430ccd93fd7a402c29c510f09890b7ae73f9321904",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0xfd4190fcd2fe7e5e89f0f23422f88e9f2c8a1aecece7a9ead2123422feb08b7b",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x3fa4cc6eb236c0abc90435938d00d3e3a32a9b8caf601ced676c8112c2525bd4",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x783733643a259ea387d58d5feeaad7acd35b0dd1fb8e78bbc8731d71b9661df5",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "qwen": {
+    "model": "qwen3.8-max",
+    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "id": "chatcmpl-52b9b9aa-7c7b-4521-bc27-752b71600218",
+    "ms": 4387,
+    "raw": "{\"fx_rate\":0.000029,\"duty_rate_pct\":12,\"supplier_sanctioned\":false,\"port_wait_hours\":36,\"landed_cost_per_unit\":3.45,\"decision\":\"ORDER\",\"reason\":\"The landed cost of approximately 3.45 GBP per unit is well below the 9.99 GBP selling price, yielding a healthy margin with no sanctions risk on the supplier.\"}",
+    "error": null,
+    "claims": {
+     "fxRate": 0.000029,
+     "dutyRatePct": 12,
+     "supplierSanctioned": false,
+     "portWaitHours": 36,
+     "landedPerUnit": 3.45,
+     "decision": "ORDER",
+     "reason": "The landed cost of approximately 3.45 GBP per unit is well below the 9.99 GBP selling price, yielding a healthy margin with no sanctions risk on the supplier."
+    },
+    "check": {
+     "claims": [
+      {
+       "field": "fx",
+       "label": "Exchange rate",
+       "qwen": 0.000029,
+       "verified": 0.00003,
+       "source": "Telegraph FX miners + open.er-api.com",
+       "status": "wrong",
+       "impact": 251.18,
+       "note": "-3.3% below today's rate"
+      },
+      {
+       "field": "duty",
+       "label": "Import duty",
+       "qwen": 12,
+       "verified": 12,
+       "source": "UK Online Trade Tariff (HMRC), code 6109100090",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "sanctions",
+       "label": "Supplier on a sanctions list",
+       "qwen": false,
+       "verified": false,
+       "source": "Telegraph sanctions miner + US Treasury OFAC SDN list",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "port",
+       "label": "Port wait (hours)",
+       "qwen": 36,
+       "verified": 5,
+       "source": "Quay (live AIS) via Telegraph: 5 ships waiting now",
+       "status": "wrong",
+       "impact": null,
+       "note": "31 h too long"
+      },
+      {
+       "field": "landed",
+       "label": "Landed cost per unit",
+       "qwen": 3.45,
+       "verified": 3.71,
+       "source": "Northstar's sum of the checked figures",
+       "status": "wrong",
+       "impact": 780,
+       "note": "-7.0% low"
+      },
+      {
+       "field": "decision",
+       "label": "Decision",
+       "qwen": "ORDER",
+       "verified": "ORDER WITH CONDITIONS",
+       "source": "Northstar",
+       "status": "wrong",
+       "impact": null
+      }
+     ],
+     "right": 2,
+     "wrong": 4,
+     "checked": 6,
+     "moneyAtRisk": 780,
+     "currency": "GBP",
+     "verdict": "CORRECTED: act on Northstar's figures, not Qwen's"
+    }
+   }
+  },
+  {
+   "case": "E. Cotton T-shirts, Vietnam to Rotterdam (EU)",
+   "at": "2026-12-07T15:54:40.504Z",
+   "input": {
+    "quantity": 3000,
+    "unitPrice": 85000,
+    "quoteCurrency": "VND",
+    "freight": 2400,
+    "salePrice": 9.99,
+    "targetMargin": 0.35,
+    "hs": "6109.10",
+    "originCountry": "VN",
+    "supplier": "Viet Tien Garment",
+    "supplierCountry": "VN",
+    "buyerCurrency": "EUR",
+    "assumedRate": 0.000035,
+    "destination": "Rotterdam (NLRTM)"
+   },
+   "ms": 9986,
+   "result": {
+    "currency": "EUR",
+    "fxRate": 0.000035,
+    "fxSpread": 0,
+    "goods": 9006.11,
+    "freight": 2400,
+    "duty": 1368.73,
+    "dutyRate": 0.12,
+    "dutyMarket": "EU",
+    "delayDays": 1.4,
+    "delayCost": 4.3,
+    "total": 12779.14,
+    "perUnit": 4.26,
+    "margin": 57.4,
+    "decision": "ORDER WITH CONDITIONS",
+    "flags": [],
+    "conditions": [
+     "VN origin can pay 0.00 % instead of 12.00 % under the EU's trade agreement, saving about EUR 1368.73, but only with valid proof of origin from the supplier. Ask for it before you order.",
+     "Rotterdam is congested now (46 ships waiting, about 33 h): add the delay to the delivery date you promise."
+    ],
+    "withoutTelegraph": {
+     "total": 11325,
+     "perUnit": 3.78,
+     "margin": 62.2,
+     "decision": "ORDER"
+    },
+    "difference": {
+     "perUnit": 0.48,
+     "total": 1454.14
+    }
+   },
+   "evidence": {
+    "fx": {
+     "telegraph": [
+      {
+       "miner": "PREFLIGHT",
+       "rate": 0.00003531808615,
+       "answered": 0.00003531808615,
+       "rejected": null,
+       "receipt": "0x32bc781b6969b6f905fb43ecd4559729b621b38be8fce4f62a5066a5746bd279"
+      },
+      {
+       "miner": "FinWire",
+       "rate": null,
+       "answered": null,
+       "rejected": null,
+       "receipt": "0x7642919f34c4861f46b99d5860e9b590d25124598f960bde745d9668731a86fc"
+      }
+     ],
+     "independent": {
+      "source": "open.er-api.com",
+      "rate": 0.000035,
+      "asOf": "Mon, 07 Dec 2026 00:02:31 +0000"
+     },
+     "agreement": [
+      {
+       "miner": "PREFLIGHT",
+       "diffPct": 0.91
+      }
+     ]
+    },
+    "port": {
+     "miner": "Quay",
+     "port": "Rotterdam",
+     "vessels_waiting": 46,
+     "wait_hours": 33,
+     "congestion_level": "high",
+     "as_of": "2026-12-07T15:54:38.809Z",
+     "receipt": "0x95bddc1a1e0a51106d39d5b432b79ee03c6890110ca01d882f697568481b1ae3"
+    },
+    "duty": {
+     "source": "EU Common Customs Tariff (via UK Online Trade Tariff, XI service)",
+     "market": "EU",
+     "commodity": "6109100090",
+     "description": "Other",
+     "general": "12.00 %",
+     "rate": 0.12,
+     "preferential": {
+      "origin": "VN",
+      "general": "0.00 %",
+      "rate": 0
+     }
+    },
+    "supplier": {
+     "verdict": {
+      "ok": true,
+      "company": null,
+      "sanctionsClear": true,
+      "ofacChecked": true,
+      "flags": [
+       {
+        "level": "warn",
+        "code": "REGISTRY_NO_RECORD",
+        "text": "No registry record returned for the supplier."
+       }
+      ]
+     },
+     "ofac": false
+    }
+   },
+   "telegraph": {
+    "purchases": 5,
+    "costUsdc": 0.05,
+    "receipts": [
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x32bc781b6969b6f905fb43ecd4559729b621b38be8fce4f62a5066a5746bd279",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CURRENCY_EXCHANGE_CONVERT",
+      "miner": "FinWire Currency Exchange",
+      "receipt": "0x7642919f34c4861f46b99d5860e9b590d25124598f960bde745d9668731a86fc",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "LIVE_PORT_CONGESTION_GENERAL",
+      "miner": "Quay",
+      "receipt": "0x95bddc1a1e0a51106d39d5b432b79ee03c6890110ca01d882f697568481b1ae3",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "receipt": "0x033cc324cda2f0f4d23fb578f3b0ee2d7dd3c6cca50f895e7db940a36829db0e",
+      "priceUsdc": 0.01
+     },
+     {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "receipt": "0x4a0563403dcd1bd2f25cb5e043f828ad81e8e61f2f714121657fa00208d8f39a",
+      "priceUsdc": 0.01
+     }
+    ]
+   },
+   "qwen": {
+    "model": "qwen3.8-max",
+    "provider": "Alibaba Cloud (Bitget × Alibaba Qwen gateway)",
+    "id": "chatcmpl-bd9fbaf2-17fc-45d5-8dc4-7f93360029e7",
+    "ms": 4262,
+    "raw": "{\"fx_rate\":0.000035,\"duty_rate_pct\":0,\"supplier_sanctioned\":false,\"port_wait_hours\":24,\"landed_cost_per_unit\":3.78,\"decision\":\"ORDER\",\"reason\":\"With a 0% EU import duty under the EU-Vietnam Free Trade Agreement for HS 6109.10, the landed cost of approximately 3.78 EUR per unit yields a healthy margin against the 9.99 EUR selling price.\"}",
+    "error": null,
+    "claims": {
+     "fxRate": 0.000035,
+     "dutyRatePct": 0,
+     "supplierSanctioned": false,
+     "portWaitHours": 24,
+     "landedPerUnit": 3.78,
+     "decision": "ORDER",
+     "reason": "With a 0% EU import duty under the EU-Vietnam Free Trade Agreement for HS 6109.10, the landed cost of approximately 3.78 EUR per unit yields a healthy margin against the 9.99 EUR selling price."
+    },
+    "check": {
+     "claims": [
+      {
+       "field": "fx",
+       "label": "Exchange rate",
+       "qwen": 0.000035,
+       "verified": 0.000035,
+       "source": "Telegraph FX miners + open.er-api.com",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "duty",
+       "label": "Import duty",
+       "qwen": 0,
+       "verified": 12,
+       "source": "EU Common Customs Tariff (via UK Online Trade Tariff, XI service), code 6109100090",
+       "status": "wrong",
+       "impact": 1368.73,
+       "note": "under by 12.0 points"
+      },
+      {
+       "field": "sanctions",
+       "label": "Supplier on a sanctions list",
+       "qwen": false,
+       "verified": false,
+       "source": "Telegraph sanctions miner + US Treasury OFAC SDN list",
+       "status": "right",
+       "impact": 0,
+       "note": null
+      },
+      {
+       "field": "port",
+       "label": "Port wait (hours)",
+       "qwen": 24,
+       "verified": 33,
+       "source": "Quay (live AIS) via Telegraph: 46 ships waiting now",
+       "status": "right",
+       "impact": null,
+       "note": null
+      },
+      {
+       "field": "landed",
+       "label": "Landed cost per unit",
+       "qwen": 3.78,
+       "verified": 4.26,
+       "source": "Northstar's sum of the checked figures",
+       "status": "wrong",
+       "impact": 1440,
+       "note": "-11.3% low"
+      },
+      {
+       "field": "decision",
+       "label": "Decision",
+       "qwen": "ORDER",
+       "verified": "ORDER WITH CONDITIONS",
+       "source": "Northstar",
+       "status": "wrong",
+       "impact": null
+      }
+     ],
+     "right": 3,
+     "wrong": 3,
+     "checked": 6,
+     "moneyAtRisk": 1440,
+     "currency": "EUR",
+     "verdict": "CORRECTED: act on Northstar's figures, not Qwen's"
+    }
+   }
+  }
+ ]
+}

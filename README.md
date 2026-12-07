@@ -9,7 +9,7 @@ An importer paying an overseas supplier has two bad options today: pay up front 
 - **Live:** https://northstar.16-192-237-212.sslip.io. Press *Open a live demo deal* (Northstar picks a real cargo ship about to reach a port), or use **Create your own deal**: pick a port Quay can see, choose a cargo ship heading there right now, name your supplier and lock the payment (test USDC on devnet).
 - **Escrow program (Solana devnet):** [`AQUt6WJcig7EFaq5rJsCYZze2onSRmFitte8yzdnsKgc`](https://explorer.solana.com/address/AQUt6WJcig7EFaq5rJsCYZze2onSRmFitte8yzdnsKgc?cluster=devnet)
 - **Ship intelligence:** [Quay](https://github.com/imprint-hash/quay), our Telegraph miner (`VESSEL_TELEMETRY_VERIFY` and `LIVE_PORT_CONGESTION` from live AIS, 110 ports)
-- **Telegraph Season II:** Mission 08 Commodities, route 2 (cargo and counterparty provenance, settled), plus use cases #58 (Before you order) and #35 (Sell it abroad). Apps & Agents track.
+- **Telegraph Season II:** Mission 08 Commodities, route 2 (cargo and counterparty provenance, settled), plus use cases #58 (Before you order) and #35 (Sell it abroad), and independent verification of Qwen outputs for Alibaba's trade customers. Apps & Agents track.
 
 ## How a deal runs
 
@@ -53,6 +53,22 @@ Before a buyer commits to an order, Northstar answers: *what will this really co
 **Which FX sellers can be trusted for this job** (same run, 1,000 CNY → USD, independent rate 0.15006): PREFLIGHT, FinWire and LiveCert agree within 0.2%; **Open ER-API USD answered 1 (ignores the amount), FX Rate Mirror answered 1,359.91 (806% too high, the same number for every pair), Frankfurter returned nothing.** A buyer who trusted a random FX seller could have mispriced the order ninefold; Northstar only uses answers that agree with an independent source.
 
 Cost of evidence: 5 Telegraph purchases, about $0.05 per check.
+
+## Checking Qwen's answer (Alibaba: independent verification of Qwen outputs)
+
+Many buyers now just ask an AI model what an order will cost. Northstar asks **Alibaba's Qwen** (`qwen3.8-max`, served on Alibaba Cloud through the Bitget × Alibaba Qwen hackathon gateway) the same Before-you-order question at the same time, then checks **every figure Qwen gives** against the receipted Telegraph answers and official sources above: exchange rate (two FX miners + open.er-api.com), import duty (USITC / UK / EU tariff schedules), supplier sanctions (sanctions miner + US Treasury OFAC list), port wait (Quay's live AIS) and landed cost. Each claim is marked right or wrong, with what the wrong figure would have cost. Code: [`agent/qwen.mjs`](agent/qwen.mjs) (the check is pure and tested in [`test/qwen.test.mjs`](test/qwen.test.mjs)); Qwen's raw reply is saved with every run.
+
+**Live runs, 7 Dec** ([`docs/qwen-check.json`](docs/qwen-check.json); the five Before-you-order cases re-run live, 25 Telegraph purchases, 0.25 USDC):
+
+| Order | Qwen said | Checked | At stake |
+|---|---|---|---|
+| 1,000 earbuds, China → Los Angeles | ORDER; CNY rate 0.138, duty 3.4%, port wait 24 h | rate **0.150** (8% off), HTS 8518.30 duty **Free** + Section 301 to confirm, **44 h** wait → order **with conditions** | **$721** on the goods |
+| 500 t fuel oil, PJSC Rosneft → Rotterdam | DON'T ORDER: sanctioned | **right**: sanctions miner and OFAC both match | none |
+| 5,000 T-shirts, Vietnam → Rotterdam | ORDER | figures right; Northstar adds the open conditions (Rotterdam congestion, EU duty) | none |
+| 3,000 T-shirts, Vietnam → Felixstowe (UK) | ORDER; landed £3.45 | duty 12% right, but landed **£3.71** (7% low), port wait 5 h not 36 h | **£780** |
+| 3,000 T-shirts, Vietnam → Rotterdam (EU) | ORDER; **0% duty** "under the EU–Vietnam deal" | EU duty is **12%**; 0% only with proof of origin from the supplier | **€1,440** |
+
+**Result: 14 of 28 figures wrong, and the wrong call on 4 of 5 orders** (Qwen said "order" where the checked answer is "order only once these conditions are met"). Qwen was fast (about 3 s) and got the big picture right, including the sanctioned supplier; the misses are exactly the live, changing facts (today's rate, today's port queue) and fine print (a trade-agreement rate that needs proof of origin) that a model can't know from memory. That is what Telegraph is for: Qwen explains, Telegraph's paid, receipted answers make the numbers safe to act on.
 
 ## Sell it abroad (use case #35: international merchant intelligence)
 
@@ -123,7 +139,7 @@ The cost of evidence is under 5% of each price, so the margin holds even at ten 
 ## Proof
 
 - [`docs/e2e-devnet.json`](docs/e2e-devnet.json), live on devnet: open → record check → **a stranger's release refused** → verifier release (seller +120) · **refund before the deadline refused** → **release after the deadline refused** → refund (buyer +50).
-- `npm test`: 47 tests (10 on Sell it abroad: number and claim checks in English and German, must-say rules, back-translation drift, pricing; 9 on the Before-you-order landed-cost maths, incl. UK/EU duty and trade-agreement conditions), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
+- `npm test`: 54 tests (7 on checking Qwen's answer) (10 on Sell it abroad: number and claim checks in English and German, must-say rules, back-translation drift, pricing; 9 on the Before-you-order landed-cost maths, incl. UK/EU duty and trade-agreement conditions), including 8 on real OFAC rows (Sovcomflot under its PAO alias, Garantex by alias, a sanctioned tanker by MMSI). Decision tests (arrival rule, stale fixes, dark ships, unknown ports, sanctions, second-source agreement and conflict, swapped coordinates).
 - Every round on the live site shows the Telegraph receipt for each answer and the Solana transaction for each on-chain record.
 
 ## Telegraph purchases
