@@ -180,7 +180,7 @@ http.createServer(async (req, res) => {
           if (u.searchParams.get("raw") === "1") { res.writeHead(200, { "Content-Type": "application/octet-stream", "Access-Control-Allow-Origin": "*" }); return res.end(hit.bytes); }
           return send(res, 200, { sha256: h, matches: true, deal: d.address, dealUrl: `https://explorer.solana.com/address/${d.address}?cluster=devnet`, at: hit.at, kind: hit.kind,
             tx: hit.tx ? { signature: hit.tx, url: explorer(hit.tx) } : null, bytes: hit.bytes,
-            howToCheck: `curl -s "https://northstar.16-192-237-212.sslip.io/api/evidence/${h}?raw=1" | sha256sum  # must print ${h}`,
+            howToCheck: `curl -s "https://northstar.185-183-182-28.sslip.io/api/evidence/${h}?raw=1" | sha256sum  # must print ${h}`,
             layout: hit.kind === "round" ? "JSON array: [vessel Telegraph receipt, port Telegraph receipt, vessel answer, verdict code]" : "JSON of the supplier verdict" });
         }
       }
