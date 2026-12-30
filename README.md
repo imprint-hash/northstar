@@ -10,14 +10,14 @@ An importer paying an overseas supplier has two bad options today: pay up front 
 
 - **Live:** https://northstar.185-183-182-28.sslip.io. Press *Open a live demo deal* (Northstar picks a real cargo ship about to reach a port), or use **Create your own deal**: pick a port Quay can see, choose a cargo ship heading there right now, name your supplier and lock the payment (test USDC on devnet).
 - **Escrow program (Solana devnet):** [`AQUt6WJcig7EFaq5rJsCYZze2onSRmFitte8yzdnsKgc`](https://explorer.solana.com/address/AQUt6WJcig7EFaq5rJsCYZze2onSRmFitte8yzdnsKgc?cluster=devnet)
-- **Ship intelligence:** [Quay](https://github.com/imprint-hash/quay), our Telegraph miner (`VESSEL_TELEMETRY_VERIFY` and `LIVE_PORT_CONGESTION` from live AIS, 128 ports, ~119,000 ships tracked)
+- **Ship intelligence:** [Quay](https://github.com/imprint-hash/quay), our Telegraph miner for `LIVE_PORT_CONGESTION` (live AIS, 128 ports). Since 30 December 2026 Northstar asks Quay for ship positions directly, not through Telegraph, because Quay's main ship feed closed and many positions in the new one may not be resold
 - **Telegraph Season II:** Mission 08 Commodities, route 2 (cargo and counterparty provenance, settled), plus use cases #58 (Before you order) and #35 (Sell it abroad), and independent verification of Qwen outputs for Alibaba's trade customers. Apps & Agents track.
 
 ## How a deal runs
 
 1. **Lock.** The buyer opens a deal: USDC moves into a program-owned vault. The program can do exactly two things with it: pay the seller fixed at opening (only on the verifier's signature, only before the deadline) or refund the buyer (anyone can trigger it, only after the deadline). Northstar cannot send it anywhere else.
 2. **Check the supplier and the ship.** Paid Telegraph asks: `CORPORATE_REGISTRY_LOOKUP_GENERAL` (registry id, active?) and `SANCTIONS_SCREENING_MATCH_GENERAL`, plus a second opinion from the **US Treasury OFAC SDN list itself** (downloaded daily, ~19,600 entries): the supplier by name, and **the ship by MMSI** (838 sanctioned ships carry one). A match on either source, or an inactive company, blocks the deal; the money stays locked and goes home at the deadline.
-3. **Watch the ship.** Every 10 minutes: `VESSEL_TELEMETRY_VERIFY_GENERAL` (pinned to Quay, asked by MMSI) and `LIVE_PORT_CONGESTION_GENERAL`. Each change of situation is written on-chain (`record_check`) with a hash of the Telegraph receipts.
+3. **Watch the ship.** Every 10 minutes: the ship's position (asked from Quay directly, by MMSI) and `LIVE_PORT_CONGESTION_GENERAL` (bought on Telegraph from Quay). Each change of situation is written on-chain (`record_check`) with a hash of the Telegraph receipts.
 4. **Settle.** Release needs **two different AIS reports, heard at least 30 minutes apart, both showing the ship stopped inside the port's release zone**, and a second vessel source that does not disagree. Then the verifier signs `release` with the evidence hash. Otherwise: hold, and say why.
 
 | Situation | Decision |

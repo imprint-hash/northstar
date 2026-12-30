@@ -87,3 +87,16 @@ export async function ask(intent, params, { miner = null } = {}) {
   return { ok, status: r.status, intent, params, result: j?.result ?? null, miner: j?.miner_name || j?.miner || null, minerId: j?.miner_id ?? miner, signalHash: j?.signal_hash || null,
     receipt, epoch, priceUsdc: price, ms: Date.now() - t0, error: ok ? null : (j?.error || j?.message || r.body.slice(0, 200)) };
 }
+
+// Where the ship is, asked straight from Quay (our own service), not bought on Telegraph.
+// Since 30 Dec 2026 Quay sells port congestion only on Telegraph: many ship positions in its new
+// feed may not be resold. There is no Telegraph receipt for this answer, and it is labelled so.
+export async function askQuayShip(vessel) {
+  const t0 = Date.now(), base = { via: "quay-direct", intent: "VESSEL_TELEMETRY_VERIFY_GENERAL", params: { vessel }, miner: "Quay (asked directly)", minerId: QUAY, receipt: null, epoch: null, priceUsdc: 0 };
+  try {
+    const r = await fetch(`${process.env.QUAY_LOCAL || "http://127.0.0.1:8080"}/vessel?vessel=${encodeURIComponent(vessel)}`, { signal: AbortSignal.timeout(20000) });
+    const result = await r.json();
+    const ok = r.ok && !["error", "invalid_request"].includes(result?.status);
+    return { ...base, ok, status: r.status, result, ms: Date.now() - t0, error: ok ? null : result?.summary || `HTTP ${r.status}` };
+  } catch (e) { return { ...base, ok: false, status: -1, result: null, ms: Date.now() - t0, error: e.message }; }
+}
